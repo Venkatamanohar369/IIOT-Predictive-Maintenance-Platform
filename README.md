@@ -2,7 +2,7 @@
 
 Real-time Industrial IoT (IIoT) predictive maintenance platform featuring a **3D Three.js Plant Floor Digital Twin**, a 12-motor factory simulator (3 conveyor lines × 4 motors) streaming multi-sensor telemetry every 500 ms over MQTT, sliding-window FFT + Isolation Forest anomaly detection, and a dark-industrial React dashboard.
 
-> **GitHub Pages Live Portfolio Demo**: Automated deployment via [deploy-pages.yml](.github/workflows/deploy-pages.yml) runs a built-in browser-side 12-motor physics + radix-2 FFT simulation engine (`VITE_STATIC_DEMO=true`) so visitors can orbit the 3D factory floor, inject faults, inspect live 2× harmonic FFT spikes, and acknowledge alerts directly on GitHub Pages with no backend required. When connected to the FastAPI backend (`docker compose up`), the dashboard streams real MQTT/InfluxDB/Isolation Forest telemetry over WebSockets.
+> **GitHub Pages Live Portfolio Demo**: The static `gh-pages` branch serves a built-in browser-side 12-motor physics + radix-2 FFT simulation engine (`VITE_STATIC_DEMO=true`) so visitors can orbit the 3D factory floor, inject faults, inspect live 2× harmonic FFT spikes, and acknowledge alerts directly on GitHub Pages with no backend required. When connected to the FastAPI backend (`docker compose up`), the dashboard streams real MQTT/InfluxDB/Isolation Forest telemetry over WebSockets.
 
 ---
 
