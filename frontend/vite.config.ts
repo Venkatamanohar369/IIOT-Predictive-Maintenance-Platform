@@ -3,9 +3,10 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 // Interview note:
-// Vite dev proxy forwards `/api` and WebSocket `/ws` to FastAPI on :8000,
-// eliminating CORS headaches in local development and matching Nginx routing in Docker.
+// - Local dev & Docker Nginx serve from `/`, while GitHub Pages project sites
+//   serve from `/IIOT-Predictive-Maintenance-Platform/` via VITE_BASE_PATH.
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH ?? "/",
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,

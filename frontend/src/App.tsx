@@ -16,6 +16,7 @@ import {
   fetchMotors,
   injectFault,
 } from "./lib/api";
+import { StaticDemoEngine } from "./lib/demoEngine";
 import type {
   AlertRecord,
   FaultInjectPayload,
@@ -35,6 +36,8 @@ function parseMotorFromHash(): SelectedMotor | null {
   return { lineId: match[1], motorId: match[2] };
 }
 
+const FORCE_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === "true";
+
 export function App() {
   const [motors, setMotors] = useState<MotorSnapshot[]>([]);
   const [alerts, setAlerts] = useState<AlertRecord[]>([]);
@@ -47,9 +50,13 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [historyLoading, setHistoryLoading] = useState<boolean>(false);
   const [wsConnected, setWsConnected] = useState<boolean>(false);
-  const [tsBackend, setTsBackend] = useState<string>("initializing");
+  const [demoMode, setDemoMode] = useState<boolean>(FORCE_STATIC_DEMO);
+  const [tsBackend, setTsBackend] = useState<string>(
+    FORCE_STATIC_DEMO ? "browser-fft" : "initializing"
+  );
 
   const reconnectTimerRef = useRef<number | null>(null);
+  const demoEngineRef = useRef<StaticDemoEngine | null>(null);
 
   const selectMotor = useCallback((lineId: string, motorId: string) => {
     window.location.hash = `#/motor/${lineId}/${motorId}`;
@@ -67,8 +74,14 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  // Initial hydration via REST
+  // Initial hydration via REST (or instant fallback to StaticDemoEngine on GitHub Pages)
   useEffect(() => {
+    if (FORCE_STATIC_DEMO) {
+      setDemoMode(true);
+      setLoading(false);
+      return;
+    }
+
     let cancelled = false;
     async function hydrate() {
       try {
@@ -82,7 +95,10 @@ export function App() {
         setAlerts(alertList);
         setTsBackend(healthInfo.timeseries_backend);
       } catch {
-        // WebSocket reconnect or polling will retry on backend start.
+        if (!cancelled) {
+          setDemoMode(true);
+          setTsBackend("browser-fft");
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -93,11 +109,24 @@ export function App() {
     };
   }, []);
 
-  // Fetch DB history whenever user opens a Motor Detail page
+  // Fetch DB history (or read from StaticDemoEngine in demo mode)
   useEffect(() => {
     if (!selectedMotor) return;
     const { lineId, motorId } = selectedMotor;
     const nodeId = `${lineId}/${motorId}`;
+
+    if (demoMode) {
+      const engine = demoEngineRef.current;
+      if (engine) {
+        setHistoryByNode((prev) => ({
+          ...prev,
+          [nodeId]: engine.getHistory(lineId, motorId),
+        }));
+      }
+      setHistoryLoading(false);
+      return;
+    }
+
     let cancelled = false;
     setHistoryLoading(true);
 
@@ -115,10 +144,44 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedMotor]);
+  }, [selectedMotor, demoMode]);
 
-  // Live 500ms WebSocket stream with automatic exponential backoff reconnect
+  // Browser-side 500ms simulation loop for static GitHub Pages demo mode
   useEffect(() => {
+    if (!demoMode) return;
+
+    const engine = demoEngineRef.current ?? new StaticDemoEngine();
+    demoEngineRef.current = engine;
+
+    const syncTick = () => {
+      const { motors: nextMotors, newAlerts } = engine.step(Date.now(), true);
+      setMotors(nextMotors);
+      if (newAlerts.length > 0) {
+        setAlerts(engine.getAlerts());
+      }
+      setHistoryByNode((prev) => {
+        const next: Record<string, TelemetryHistoryPoint[]> = { ...prev };
+        for (const m of nextMotors) {
+          if (next[m.node_id]) {
+            next[m.node_id] = engine.getHistory(m.line_id, m.motor_id);
+          }
+        }
+        return next;
+      });
+    };
+
+    syncTick();
+    setWsConnected(true);
+    const intervalId = window.setInterval(syncTick, 500);
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [demoMode]);
+
+  // Live 500ms WebSocket stream when connected to FastAPI backend
+  useEffect(() => {
+    if (demoMode) return;
+
     let active = true;
     let socket: WebSocket | null = null;
     let attempt = 0;
@@ -221,24 +284,52 @@ export function App() {
       }
       socket?.close();
     };
-  }, []);
+  }, [demoMode]);
 
-  const handleAcknowledge = useCallback(async (alertId: number) => {
-    const updated = await acknowledgeAlert(alertId);
-    setAlerts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
-  }, []);
+  const handleAcknowledge = useCallback(
+    async (alertId: number) => {
+      if (demoMode && demoEngineRef.current) {
+        const updated = demoEngineRef.current.acknowledgeAlert(alertId);
+        if (updated) {
+          setAlerts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+        }
+        return;
+      }
+      const updated = await acknowledgeAlert(alertId);
+      setAlerts((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+    },
+    [demoMode]
+  );
 
-  const handleInjectFault = useCallback(async (payload: FaultInjectPayload) => {
-    await injectFault(payload);
-  }, []);
+  const handleInjectFault = useCallback(
+    async (payload: FaultInjectPayload) => {
+      if (demoMode && demoEngineRef.current) {
+        demoEngineRef.current.injectFault(payload);
+        return;
+      }
+      await injectFault(payload);
+    },
+    [demoMode]
+  );
 
   const handleClearAll = useCallback(async () => {
+    if (demoMode && demoEngineRef.current) {
+      demoEngineRef.current.clearAll();
+      return;
+    }
     await clearAllFaults();
-  }, []);
+  }, [demoMode]);
 
-  const handleClearMotor = useCallback(async (lineId: string, motorId: string) => {
-    await clearMotorFault(lineId, motorId);
-  }, []);
+  const handleClearMotor = useCallback(
+    async (lineId: string, motorId: string) => {
+      if (demoMode && demoEngineRef.current) {
+        demoEngineRef.current.clearMotor(lineId, motorId);
+        return;
+      }
+      await clearMotorFault(lineId, motorId);
+    },
+    [demoMode]
+  );
 
   const onlineCount = useMemo(
     () => motors.filter((m) => m.last_seen !== null).length,
@@ -290,7 +381,7 @@ export function App() {
             </StatusBadge>
 
             <StatusBadge tone="neutral" className="hidden font-mono sm:inline-flex">
-              TSDB: {tsBackend}
+              {demoMode ? "Edge Sim: browser-fft" : `TSDB: ${tsBackend}`}
             </StatusBadge>
 
             {unackAlertCount > 0 && (
@@ -306,7 +397,7 @@ export function App() {
               {wsConnected ? (
                 <>
                   <Radio className="h-3 w-3 animate-pulse" />
-                  Live 500ms
+                  {demoMode ? "Demo 500ms" : "Live 500ms"}
                 </>
               ) : (
                 <>
