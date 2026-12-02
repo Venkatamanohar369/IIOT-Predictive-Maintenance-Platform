@@ -1,0 +1,102 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: iiot-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h localhost -t 'health/ping' -m 'ok' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  influxdb:
+    image: influxdb:2.7-alpine
+    container_name: iiot-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_ADMIN_USER:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_ADMIN_PASSWORD:-iiot-admin-password}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-iiot-factory}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-motor_telemetry}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:-iiot-dev-super-secret-token}
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: iiot-backend
+    ports:
+      - "8000:8000"
+    environment:
+      BACKEND_HOST: ${BACKEND_HOST:-0.0.0.0}
+      BACKEND_PORT: ${BACKEND_PORT:-8000}
+      MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_QOS: ${MQTT_QOS:-0}
+      MQTT_TOPIC: ${MQTT_TOPIC:-factory/+/+/telemetry}
+      MQTT_ENABLED: ${MQTT_ENABLED:-true}
+      INFLUXDB_ENABLED: ${INFLUXDB_ENABLED:-true}
+      INFLUXDB_URL: ${INFLUXDB_URL:-http://influxdb:8086}
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-iiot-factory}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-motor_telemetry}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN:-iiot-dev-super-secret-token}
+      SQLITE_PATH: ${SQLITE_PATH:-/app/data/iiot_platform.db}
+      SIMULATOR_API_URL: ${SIMULATOR_API_URL:-http://simulator:8100}
+      ML_WINDOW_FRAMES: ${ML_WINDOW_FRAMES:-6}
+      ML_WARNING_THRESHOLD: ${ML_WARNING_THRESHOLD:-70.0}
+      ML_CRITICAL_THRESHOLD: ${ML_CRITICAL_THRESHOLD:-40.0}
+      ML_CONSECUTIVE_WINDOWS: ${ML_CONSECUTIVE_WINDOWS:-4}
+      ML_MODEL_PATH: ${ML_MODEL_PATH:-/app/data/isolation_forest.joblib}
+    volumes:
+      - backend_data:/app/data
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+
+  simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    container_name: iiot-simulator
+    ports:
+      - "8100:8100"
+    environment:
+      MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_QOS: ${MQTT_QOS:-0}
+      SIM_PUBLISH_INTERVAL_S: ${SIM_PUBLISH_INTERVAL_S:-0.5}
+      SIM_SAMPLE_RATE_HZ: ${SIM_SAMPLE_RATE_HZ:-512}
+      SIM_WAVEFORM_SAMPLES: ${SIM_WAVEFORM_SAMPLES:-256}
+      SIM_API_HOST: ${SIM_API_HOST:-0.0.0.0}
+      SIM_API_PORT: ${SIM_API_PORT:-8100}
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: iiot-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  influxdb_data:
+  backend_data:

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Runtime state & secrets
+.env
+backend/data/*.db*
+backend/data/*.joblib
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS / IDE
+.DS_Store
+Thumbs.db

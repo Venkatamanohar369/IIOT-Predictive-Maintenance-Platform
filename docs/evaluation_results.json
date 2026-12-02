@@ -1,0 +1,38 @@
+{
+  "trials": 100,
+  "healthy_windows_evaluated": 1440,
+  "false_positive_windows": 0,
+  "false_positive_alerts": 0,
+  "window_fpr_pct": 0.0,
+  "alert_fpr_pct": 0.0,
+  "detected_count": 100,
+  "detection_rate_pct": 100.0,
+  "mean_alert_latency_s": 3.37,
+  "p95_alert_latency_s": 8.0,
+  "by_fault_type": {
+    "bearing_wear": {
+      "trials": 21,
+      "detected": 21,
+      "detection_rate_pct": 100.0,
+      "mean_latency_s": 3.79
+    },
+    "overheating": {
+      "trials": 18,
+      "detected": 18,
+      "detection_rate_pct": 100.0,
+      "mean_latency_s": 7.5
+    },
+    "misalignment": {
+      "trials": 28,
+      "detected": 28,
+      "detection_rate_pct": 100.0,
+      "mean_latency_s": 2.0
+    },
+    "sudden_failure": {
+      "trials": 33,
+      "detected": 33,
+      "detection_rate_pct": 100.0,
+      "mean_latency_s": 2.0
+    }
+  }
+}
