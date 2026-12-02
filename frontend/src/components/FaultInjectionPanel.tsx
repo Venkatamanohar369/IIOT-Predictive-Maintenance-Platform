@@ -72,13 +72,15 @@ export function FaultInjectionPanel({
   }
 
   return (
-    <Panel data-testid="fault-injection-panel">
+    <Panel data-testid="fault-injection-panel" role="region" aria-label="Demo fault injection">
       <PanelHeader>
         <div className="flex items-center gap-2">
-          <Flame className="h-4 w-4 text-[#F59E0B]" />
-          <h2 className="text-sm font-semibold text-[#F1F5F9]">Fault Injection</h2>
+          <Flame className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+          <h2 className="font-display text-xs font-semibold tracking-wide text-[#F8FAFC] sm:text-sm">
+            Fault Injection
+          </h2>
         </div>
-        <span className="text-[11px] text-[#8B95A5]">Demo Controls</span>
+        <span className="text-[11px] text-[#94A3B8]">Demo Controls</span>
       </PanelHeader>
 
       <PanelBody className="space-y-3">
@@ -129,7 +131,7 @@ export function FaultInjectionPanel({
             ))}
           </SelectControl>
           {selectedFaultInfo && (
-            <p className="mt-1 text-[11px] text-[#8B95A5]">
+            <p className="mt-1 text-[11px] text-[#94A3B8]">
               {selectedFaultInfo.description}
             </p>
           )}
@@ -152,7 +154,7 @@ export function FaultInjectionPanel({
             step={0.05}
             value={severity}
             onChange={(e) => setSeverity(Number(e.target.value))}
-            className="w-full accent-[#06B6D4]"
+            className="w-full cursor-pointer accent-[#06B6D4]"
           />
         </div>
 
@@ -161,7 +163,7 @@ export function FaultInjectionPanel({
             variant="danger"
             disabled={busy}
             onClick={() => void handleInject()}
-            className="flex-1"
+            className="min-h-9 flex-1"
             data-testid="inject-fault-btn"
           >
             {busy ? "Applying..." : "Inject Fault"}
@@ -171,19 +173,22 @@ export function FaultInjectionPanel({
             disabled={busy}
             onClick={() => void handleClearAll()}
             title="Clear all active faults"
+            className="min-h-9"
             data-testid="clear-faults-btn"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset All
           </Button>
         </div>
 
         {feedback && (
           <p
+            role="status"
+            aria-live="polite"
             className={
               feedback.kind === "ok"
-                ? "rounded border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1.5 text-[11px] text-[#34D399]"
-                : "rounded border border-[#EF4444]/40 bg-[#EF4444]/10 px-2.5 py-1.5 text-[11px] text-[#FCA5A5]"
+                ? "rounded border border-[#10B981]/35 bg-[#10B981]/12 px-2.5 py-1.5 text-[11px] text-[#34D399]"
+                : "rounded border border-[#EF4444]/45 bg-[#EF4444]/12 px-2.5 py-1.5 text-[11px] text-[#FCA5A5]"
             }
           >
             {feedback.text}

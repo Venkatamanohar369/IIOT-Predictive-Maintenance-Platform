@@ -2,12 +2,7 @@ import type { ButtonHTMLAttributes, HTMLAttributes, SelectHTMLAttributes } from 
 import { cn } from "../../lib/utils";
 
 export function Panel({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("panel-3d rounded-md", className)}
-      {...props}
-    />
-  );
+  return <div className={cn("panel-3d rounded-md", className)} {...props} />;
 }
 
 export function PanelHeader({
@@ -17,7 +12,7 @@ export function PanelHeader({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 border-b border-[#262D38] bg-[#131820] px-4 py-3 rounded-t-md",
+        "flex items-center justify-between gap-2 rounded-t-md border-b border-[#263142] bg-[#121822] px-4 py-3",
         className
       )}
       {...props}
@@ -32,11 +27,11 @@ export function PanelBody({ className, ...props }: HTMLAttributes<HTMLDivElement
 export type BadgeTone = "neutral" | "accent" | "healthy" | "warning" | "critical";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "border-[#262D38] bg-[#181D26] text-[#94A3B8]",
-  accent: "border-[#06B6D4]/40 bg-[#06B6D4]/10 text-[#22D3EE]",
-  healthy: "border-[#10B981]/35 bg-[#10B981]/10 text-[#34D399]",
-  warning: "border-[#F59E0B]/40 bg-[#F59E0B]/12 text-[#FBBF24]",
-  critical: "border-[#EF4444]/45 bg-[#EF4444]/15 text-[#F87171]",
+  neutral: "border-[#263142] bg-[#161D28] text-[#CBD5E1]",
+  accent: "border-[#06B6D4]/45 bg-[#06B6D4]/12 text-[#22D3EE]",
+  healthy: "border-[#10B981]/40 bg-[#10B981]/12 text-[#34D399]",
+  warning: "border-[#F59E0B]/45 bg-[#F59E0B]/14 text-[#FBBF24]",
+  critical: "border-[#EF4444]/50 bg-[#EF4444]/16 text-[#FCA5A5]",
 };
 
 export function StatusBadge({
@@ -60,13 +55,13 @@ export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "btn-3d border border-[#06B6D4]/60 bg-[#06B6D4] text-[#090B0E] font-semibold hover:bg-[#22D3EE]",
+    "btn-3d border border-[#06B6D4]/60 bg-[#06B6D4] text-[#07090D] font-semibold hover:bg-[#22D3EE]",
   secondary:
-    "btn-3d border border-[#2C3544] bg-[#1A202B] text-[#F1F5F9] hover:border-[#3E4B5F] hover:bg-[#222A38]",
+    "btn-3d border border-[#334155] bg-[#161D28] text-[#F8FAFC] hover:border-[#475569] hover:bg-[#1E293B]",
   danger:
-    "btn-3d border border-[#EF4444]/55 bg-[#EF4444]/18 text-[#FCA5A5] hover:bg-[#EF4444]/28",
+    "btn-3d border border-[#EF4444]/60 bg-[#EF4444]/20 text-[#FECACA] hover:bg-[#EF4444]/30",
   ghost:
-    "border border-transparent bg-transparent text-[#94A3B8] hover:bg-[#181D26] hover:text-[#F1F5F9]",
+    "border border-transparent bg-transparent text-[#CBD5E1] hover:bg-[#161D28] hover:text-[#F8FAFC]",
 };
 
 export function Button({
@@ -77,7 +72,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-2 rounded px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-8 cursor-pointer items-center justify-center gap-2 rounded px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] disabled:cursor-not-allowed disabled:opacity-50",
         BUTTON_VARIANTS[variant],
         className
       )}
@@ -93,7 +88,7 @@ export function SelectControl({
   return (
     <select
       className={cn(
-        "well-3d w-full rounded px-2.5 py-1.5 text-xs text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none",
+        "well-3d min-h-9 w-full rounded px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none",
         className
       )}
       {...props}
@@ -104,7 +99,7 @@ export function SelectControl({
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
-      className={cn("animate-pulse rounded bg-[#181D26]", className)}
+      className={cn("animate-pulse rounded bg-[#161D28]", className)}
       aria-hidden="true"
     />
   );

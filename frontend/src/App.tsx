@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Activity, Factory, Radio, WifiOff } from "lucide-react";
+import { Activity, Factory, Pause, Play, Radio, Thermometer, Waves, WifiOff } from "lucide-react";
 import { AlertsPanel } from "./components/AlertsPanel";
 import { FactoryOverview } from "./components/FactoryOverview";
 import { FaultInjectionPanel } from "./components/FaultInjectionPanel";
 import { MotorDetailView } from "./components/MotorDetailView";
-import { StatusBadge } from "./components/ui/primitives";
+import { Button, StatusBadge } from "./components/ui/primitives";
 import {
   acknowledgeAlert,
   buildTelemetryWsUrl,
@@ -50,10 +50,15 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [historyLoading, setHistoryLoading] = useState<boolean>(false);
   const [wsConnected, setWsConnected] = useState<boolean>(false);
+  const [paused, setPaused] = useState<boolean>(false);
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [demoMode, setDemoMode] = useState<boolean>(FORCE_STATIC_DEMO);
   const [tsBackend, setTsBackend] = useState<string>(
     FORCE_STATIC_DEMO ? "browser-fft" : "initializing"
   );
+
+  const pausedRef = useRef<boolean>(paused);
+  pausedRef.current = paused;
 
   const reconnectTimerRef = useRef<number | null>(null);
   const demoEngineRef = useRef<StaticDemoEngine | null>(null);
@@ -94,6 +99,7 @@ export function App() {
         setMotors(motorList);
         setAlerts(alertList);
         setTsBackend(healthInfo.timeseries_backend);
+        setLastUpdated(new Date().toLocaleTimeString());
       } catch {
         if (!cancelled) {
           setDemoMode(true);
@@ -154,8 +160,10 @@ export function App() {
     demoEngineRef.current = engine;
 
     const syncTick = () => {
+      if (pausedRef.current || document.hidden) return;
       const { motors: nextMotors, newAlerts } = engine.step(Date.now(), true);
       setMotors(nextMotors);
+      setLastUpdated(new Date().toLocaleTimeString());
       if (newAlerts.length > 0) {
         setAlerts(engine.getAlerts());
       }
@@ -196,10 +204,12 @@ export function App() {
       };
 
       socket.onmessage = (evt: MessageEvent<string>) => {
+        if (pausedRef.current) return;
         try {
           const msg = JSON.parse(evt.data) as LiveStreamEvent;
           if (msg.event !== "telemetry") return;
           const t = msg.telemetry;
+          setLastUpdated(new Date().toLocaleTimeString());
 
           setMotors((prev) => {
             const idx = prev.findIndex((m) => m.node_id === t.node_id);
@@ -331,10 +341,27 @@ export function App() {
     [demoMode]
   );
 
-  const onlineCount = useMemo(
-    () => motors.filter((m) => m.last_seen !== null).length,
-    [motors]
-  );
+  const fleetStats = useMemo(() => {
+    const online = motors.filter((m) => m.last_seen !== null);
+    const avgHealth =
+      motors.length > 0
+        ? motors.reduce((acc, m) => acc + m.health_score, 0) / motors.length
+        : 100;
+    const peakVib =
+      online.length > 0
+        ? Math.max(...online.map((m) => m.vibration_rms ?? 0))
+        : 0;
+    const maxTemp =
+      online.length > 0
+        ? Math.max(...online.map((m) => m.temperature_c ?? 0))
+        : 0;
+    return {
+      onlineCount: online.length,
+      avgHealth,
+      peakVib,
+      maxTemp,
+    };
+  }, [motors]);
 
   const unackAlertCount = useMemo(
     () => alerts.filter((a) => !a.acknowledged).length,
@@ -352,23 +379,23 @@ export function App() {
     : [];
 
   return (
-    <div className="min-h-screen bg-[#090B0E] text-[#F1F5F9]">
+    <div className="min-h-screen bg-[#07090D] text-[#F8FAFC]">
       {/* Top control bar */}
-      <header className="sticky top-0 z-20 border-b border-[#262D38] bg-[#090B0E]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-20 border-b border-[#263142] bg-[#07090D]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={clearSelection}
-            className="flex cursor-pointer items-center gap-3 text-left"
+            className="flex cursor-pointer items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded border border-[#06B6D4]/40 bg-[#06B6D4]/10 text-[#22D3EE]">
-              <Factory className="h-4 w-4" />
+            <div className="flex h-8 w-8 items-center justify-center rounded border border-[#06B6D4]/45 bg-[#06B6D4]/12 text-[#22D3EE]">
+              <Factory className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
-              <h1 className="text-sm font-semibold tracking-tight text-[#F1F5F9]">
+              <h1 className="font-display text-sm font-semibold tracking-wide text-[#F8FAFC]">
                 PlantPulse IIoT
               </h1>
-              <p className="text-[11px] text-[#8B95A5]">
+              <p className="text-[11px] text-[#94A3B8]">
                 Conveyor Motor Predictive Maintenance
               </p>
             </div>
@@ -376,39 +403,138 @@ export function App() {
 
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge tone="neutral" className="font-mono tabular-nums">
-              <Activity className="h-3 w-3 text-[#06B6D4]" />
-              {onlineCount}/12 online
+              <Activity className="h-3 w-3 text-[#06B6D4]" aria-hidden="true" />
+              {fleetStats.onlineCount}/12 online
             </StatusBadge>
 
             <StatusBadge tone="neutral" className="hidden font-mono sm:inline-flex">
               {demoMode ? "Edge Sim: browser-fft" : `TSDB: ${tsBackend}`}
             </StatusBadge>
 
+            {lastUpdated && (
+              <StatusBadge
+                tone="neutral"
+                className="hidden font-mono text-[#94A3B8] tabular-nums md:inline-flex"
+              >
+                Tick {lastUpdated}
+              </StatusBadge>
+            )}
+
             {unackAlertCount > 0 && (
-              <StatusBadge tone="critical" className="font-mono tabular-nums">
+              <StatusBadge
+                tone="critical"
+                role="status"
+                aria-atomic="true"
+                className="font-mono tabular-nums"
+              >
                 {unackAlertCount} active alert{unackAlertCount === 1 ? "" : "s"}
               </StatusBadge>
             )}
 
             <StatusBadge
-              tone={wsConnected ? "accent" : "warning"}
+              tone={paused ? "warning" : wsConnected ? "accent" : "warning"}
               data-testid="ws-status-badge"
             >
-              {wsConnected ? (
+              {paused ? (
                 <>
-                  <Radio className="h-3 w-3 animate-pulse" />
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                  Stream paused
+                </>
+              ) : wsConnected ? (
+                <>
+                  <Radio className="h-3 w-3 animate-pulse" aria-hidden="true" />
                   {demoMode ? "Demo 500ms" : "Live 500ms"}
                 </>
               ) : (
                 <>
-                  <WifiOff className="h-3 w-3" />
+                  <WifiOff className="h-3 w-3" aria-hidden="true" />
                   Reconnecting
                 </>
               )}
             </StatusBadge>
+
+            <Button
+              variant="secondary"
+              onClick={() => setPaused((p) => !p)}
+              aria-pressed={paused}
+              aria-label={paused ? "Resume live telemetry stream" : "Pause live telemetry stream"}
+              data-testid="toggle-stream-btn"
+            >
+              {paused ? (
+                <>
+                  <Play className="h-3 w-3 text-[#10B981]" aria-hidden="true" />
+                  Resume
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3 w-3 text-[#94A3B8]" aria-hidden="true" />
+                  Pause
+                </>
+              )}
+            </Button>
           </div>
         </div>
       </header>
+
+      {/* Fleet KPI Bento Summary Strip */}
+      <div className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
+            <div>
+              <span className="text-[11px] text-[#94A3B8]">Fleet Health</span>
+              <div className="font-mono text-lg font-bold text-[#F8FAFC] tabular-nums">
+                {fleetStats.avgHealth.toFixed(1)}%
+              </div>
+            </div>
+            <Activity className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+          </div>
+
+          <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
+            <div>
+              <span className="text-[11px] text-[#94A3B8]">Peak Vibration</span>
+              <div className="font-mono text-lg font-bold text-[#F8FAFC] tabular-nums">
+                {fleetStats.peakVib.toFixed(2)}{" "}
+                <span className="text-xs font-normal text-[#94A3B8]">mm/s</span>
+              </div>
+            </div>
+            <Waves className="h-4 w-4 text-[#06B6D4]" aria-hidden="true" />
+          </div>
+
+          <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
+            <div>
+              <span className="text-[11px] text-[#94A3B8]">Max Winding Temp</span>
+              <div className="font-mono text-lg font-bold text-[#F8FAFC] tabular-nums">
+                {fleetStats.maxTemp.toFixed(1)}{" "}
+                <span className="text-xs font-normal text-[#94A3B8]">°C</span>
+              </div>
+            </div>
+            <Thermometer className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+          </div>
+
+          <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
+            <div>
+              <span className="text-[11px] text-[#94A3B8]">Active Alerts</span>
+              <div
+                className={
+                  unackAlertCount > 0
+                    ? "font-mono text-lg font-bold text-[#FCA5A5] tabular-nums"
+                    : "font-mono text-lg font-bold text-[#34D399] tabular-nums"
+                }
+              >
+                {unackAlertCount}
+              </div>
+            </div>
+            <span
+              className={
+                unackAlertCount > 0
+                  ? "h-2.5 w-2.5 rounded-full bg-[#EF4444]"
+                  : "h-2.5 w-2.5 rounded-full bg-[#10B981]"
+              }
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
 
       {/* Main 2-column responsive workspace (8px grid) */}
       <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
@@ -419,6 +545,7 @@ export function App() {
               history={selectedHistory}
               historyLoading={historyLoading}
               alerts={alerts}
+              paused={paused}
               onBack={clearSelection}
               onClearFault={handleClearMotor}
               onAcknowledgeAlert={handleAcknowledge}
@@ -427,6 +554,7 @@ export function App() {
             <FactoryOverview
               motors={motors}
               loading={loading}
+              paused={paused}
               onSelectMotor={selectMotor}
             />
           )}

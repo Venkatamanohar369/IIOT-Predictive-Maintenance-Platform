@@ -21,9 +21,7 @@ export function AlertsPanel({
   const [ackBusyId, setAckBusyId] = useState<number | null>(null);
 
   const visibleAlerts =
-    filterMode === "active"
-      ? alerts.filter((a) => !a.acknowledged)
-      : alerts;
+    filterMode === "active" ? alerts.filter((a) => !a.acknowledged) : alerts;
 
   const unackCount = alerts.filter((a) => !a.acknowledged).length;
 
@@ -37,39 +35,52 @@ export function AlertsPanel({
   }
 
   return (
-    <Panel data-testid="alerts-panel">
+    <Panel data-testid="alerts-panel" role="region" aria-label="System alerts">
       <PanelHeader>
         <div className="flex items-center gap-2">
-          <Bell className="h-4 w-4 text-[#06B6D4]" />
-          <h2 className="text-sm font-semibold text-[#F1F5F9]">Alerts</h2>
+          <Bell className="h-4 w-4 text-[#06B6D4]" aria-hidden="true" />
+          <h2 className="font-display text-xs font-semibold tracking-wide text-[#F8FAFC] sm:text-sm">
+            Alerts
+          </h2>
           {unackCount > 0 && (
-            <StatusBadge tone="critical" className="font-mono tabular-nums">
-              {unackCount}
+            <StatusBadge
+              tone="critical"
+              role="status"
+              aria-atomic="true"
+              className="font-mono tabular-nums"
+            >
+              {unackCount} active
             </StatusBadge>
           )}
         </div>
 
-        <div className="flex items-center rounded border border-[#262D38] bg-[#090B0E] p-0.5 text-[11px]">
+        <div
+          className="flex items-center rounded border border-[#263142] bg-[#07090D] p-0.5 text-[11px]"
+          role="group"
+          aria-label="Alert filter"
+        >
           <button
             type="button"
+            aria-pressed={filterMode === "active"}
             onClick={() => setFilterMode("active")}
             className={cn(
               "cursor-pointer rounded px-2 py-0.5 transition-colors",
               filterMode === "active"
-                ? "bg-[#181D26] font-medium text-[#F1F5F9]"
-                : "text-[#8B95A5] hover:text-[#F1F5F9]"
+                ? "bg-[#161D28] font-medium text-[#F8FAFC]"
+                : "text-[#94A3B8] hover:text-[#F8FAFC]"
             )}
           >
             Active
           </button>
           <button
             type="button"
+            aria-pressed={filterMode === "all"}
             onClick={() => setFilterMode("all")}
             className={cn(
               "cursor-pointer rounded px-2 py-0.5 transition-colors",
               filterMode === "all"
-                ? "bg-[#181D26] font-medium text-[#F1F5F9]"
-                : "text-[#8B95A5] hover:text-[#F1F5F9]"
+                ? "bg-[#161D28] font-medium text-[#F8FAFC]"
+                : "text-[#94A3B8] hover:text-[#F8FAFC]"
             )}
           >
             History
@@ -77,7 +88,7 @@ export function AlertsPanel({
         </div>
       </PanelHeader>
 
-      <PanelBody className="max-h-[420px] space-y-2 overflow-y-auto p-3">
+      <PanelBody className="max-h-[440px] space-y-2 overflow-y-auto p-3">
         {loading && alerts.length === 0 ? (
           <div className="space-y-2">
             <Skeleton className="h-16 w-full" />
@@ -85,14 +96,14 @@ export function AlertsPanel({
           </div>
         ) : visibleAlerts.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-8 text-center">
-            <ShieldCheck className="mb-2 h-7 w-7 text-[#10B981]" />
-            <p className="text-xs font-medium text-[#E2E8F0]">
+            <ShieldCheck className="mb-2 h-7 w-7 text-[#10B981]" aria-hidden="true" />
+            <p className="text-xs font-medium text-[#F8FAFC]">
               {filterMode === "active"
                 ? "No unacknowledged alerts"
                 : "No alerts recorded yet"}
             </p>
-            <p className="mt-1 text-[11px] text-[#8B95A5]">
-              Alerts fire only after sustained anomalous windows to prevent flapping.
+            <p className="mt-1 text-[11px] text-[#94A3B8]">
+              Alerts fire only after 4 consecutive anomalous windows to prevent flapping.
             </p>
           </div>
         ) : (
@@ -103,10 +114,10 @@ export function AlertsPanel({
               className={cn(
                 "rounded border p-2.5 transition-colors",
                 alert.acknowledged
-                  ? "border-[#262D38] bg-[#0D1015] opacity-70"
+                  ? "border-[#263142] bg-[#0B0F17] opacity-75"
                   : alert.severity === "critical"
-                  ? "border-[#EF4444]/50 bg-[#EF4444]/8"
-                  : "border-[#F59E0B]/45 bg-[#F59E0B]/8"
+                  ? "border-[#EF4444]/55 bg-[#EF4444]/10"
+                  : "border-[#F59E0B]/50 bg-[#F59E0B]/10"
               )}
             >
               <div className="flex items-start justify-between gap-2">
@@ -125,7 +136,7 @@ export function AlertsPanel({
                   </button>
                 </div>
 
-                <span className="font-mono text-[11px] text-[#8B95A5] tabular-nums">
+                <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
                   {new Date(alert.created_at).toLocaleTimeString()}
                 </span>
               </div>
@@ -135,13 +146,13 @@ export function AlertsPanel({
               </p>
 
               <div className="mt-2 flex items-center justify-between">
-                <span className="font-mono text-[11px] text-[#8B95A5] tabular-nums">
+                <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
                   Score {alert.health_score.toFixed(1)}
                 </span>
 
                 {alert.acknowledged ? (
                   <span className="inline-flex items-center gap-1 text-[11px] text-[#34D399]">
-                    <Check className="h-3 w-3" />
+                    <Check className="h-3 w-3" aria-hidden="true" />
                     Acknowledged
                   </span>
                 ) : (

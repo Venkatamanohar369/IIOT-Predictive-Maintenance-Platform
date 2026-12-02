@@ -7,12 +7,13 @@ import { Panel, PanelBody, PanelHeader, Skeleton, StatusBadge } from "./ui/primi
 interface FactoryOverviewProps {
   motors: MotorSnapshot[];
   loading: boolean;
+  paused?: boolean;
   onSelectMotor: (lineId: string, motorId: string) => void;
 }
 
 const TILE_BORDER_BY_STATUS: Record<MotorHealthStatus, string> = {
-  healthy: "border-[#262D38] hover:border-[#10B981]/60",
-  warning: "border-[#F59E0B]/70 pulse-warning hover:border-[#F59E0B]",
+  healthy: "border-[#263142] hover:border-[#10B981]/65",
+  warning: "border-[#F59E0B]/75 pulse-warning hover:border-[#F59E0B]",
   critical: "border-[#EF4444]/85 pulse-critical hover:border-[#EF4444]",
 };
 
@@ -31,11 +32,13 @@ const BAR_BY_STATUS: Record<MotorHealthStatus, string> = {
 export function FactoryOverview({
   motors,
   loading,
+  paused = false,
   onSelectMotor,
 }: FactoryOverviewProps) {
   if (loading && motors.length === 0) {
     return (
       <div className="space-y-4">
+        <Skeleton className="h-80 w-full rounded-md" />
         {[1, 2, 3].map((lineIdx) => (
           <Panel key={lineIdx}>
             <PanelHeader>
@@ -59,11 +62,11 @@ export function FactoryOverview({
     return (
       <Panel>
         <PanelBody className="flex flex-col items-center justify-center py-12 text-center">
-          <Cpu className="mb-3 h-8 w-8 text-[#64748B]" />
-          <p className="text-sm font-medium text-[#F1F5F9]">
+          <Cpu className="mb-3 h-8 w-8 text-[#94A3B8]" aria-hidden="true" />
+          <p className="text-sm font-medium text-[#F8FAFC]">
             No factory nodes discovered
           </p>
-          <p className="mt-1 text-xs text-[#8B95A5]">
+          <p className="mt-1 text-xs text-[#94A3B8]">
             Start the backend and 12-node simulator to stream conveyor motor telemetry.
           </p>
         </PanelBody>
@@ -75,7 +78,12 @@ export function FactoryOverview({
 
   return (
     <div className="space-y-4" data-testid="factory-overview">
-      <FactoryDigitalTwin3D motors={motors} onSelectMotor={onSelectMotor} />
+      <FactoryDigitalTwin3D
+        motors={motors}
+        paused={paused}
+        onSelectMotor={onSelectMotor}
+      />
+
       {lineIds.map((lineId) => {
         const lineMotors = motors.filter((m) => m.line_id === lineId);
         const meta = LINE_METADATA[lineId] ?? { title: lineId, role: "Conveyor" };
@@ -89,13 +97,13 @@ export function FactoryOverview({
           <Panel key={lineId} data-testid={`line-card-${lineId}`}>
             <PanelHeader>
               <div className="flex items-center gap-3">
-                <h2 className="text-sm font-semibold text-[#F1F5F9]">
+                <h2 className="font-display text-xs font-semibold tracking-wide text-[#F8FAFC] sm:text-sm">
                   {meta.title}
                 </h2>
-                <span className="text-xs text-[#8B95A5]">{meta.role}</span>
+                <span className="text-xs text-[#94A3B8]">{meta.role}</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-[#8B95A5] tabular-nums">
+                <span className="font-mono text-xs text-[#CBD5E1] tabular-nums">
                   Avg {avgHealth.toFixed(1)}%
                 </span>
                 {alertCount > 0 ? (
@@ -106,12 +114,12 @@ export function FactoryOverview({
                         : "warning"
                     }
                   >
-                    <AlertTriangle className="h-3 w-3" />
+                    <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     {alertCount} flagged
                   </StatusBadge>
                 ) : (
                   <StatusBadge tone="healthy">
-                    <CheckCircle2 className="h-3 w-3" />
+                    <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                     All nominal
                   </StatusBadge>
                 )}
@@ -131,10 +139,14 @@ export function FactoryOverview({
                       type="button"
                       data-testid={`motor-tile-${motor.line_id}-${motor.motor_id}`}
                       onClick={() => onSelectMotor(motor.line_id, motor.motor_id)}
+                      aria-label={`Inspect ${motor.node_id}, health ${motor.health_score.toFixed(0)} percent, status ${motor.status}`}
                       className={cn(
                         "tile-3d group flex cursor-pointer flex-col justify-between rounded-md border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]",
                         TILE_BORDER_BY_STATUS[motor.status],
-                        pulsing && (motor.status === "critical" ? "pulse-critical" : "pulse-warning")
+                        pulsing &&
+                          (motor.status === "critical"
+                            ? "pulse-critical"
+                            : "pulse-warning")
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -145,14 +157,15 @@ export function FactoryOverview({
                                 "h-2 w-2 rounded-full",
                                 hasTelemetry
                                   ? BAR_BY_STATUS[motor.status]
-                                  : "bg-[#475569]"
+                                  : "bg-[#64748B]"
                               )}
+                              aria-hidden="true"
                             />
-                            <span className="text-xs font-semibold text-[#F1F5F9] group-hover:text-[#22D3EE]">
+                            <span className="text-xs font-semibold text-[#F8FAFC] group-hover:text-[#22D3EE]">
                               {motor.motor_id}
                             </span>
                           </div>
-                          <span className="mt-0.5 block font-mono text-[11px] text-[#64748B]">
+                          <span className="mt-0.5 block font-mono text-[11px] text-[#94A3B8]">
                             {motor.node_id}
                           </span>
                         </div>
@@ -166,13 +179,13 @@ export function FactoryOverview({
                           >
                             {motor.health_score.toFixed(0)}
                           </span>
-                          <span className="block text-[10px] text-[#8B95A5]">
-                            health
+                          <span className="block text-[10px] text-[#94A3B8]">
+                            {motor.status}
                           </span>
                         </div>
                       </div>
 
-                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#090B0E]">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#07090D]">
                         <div
                           className={cn(
                             "h-full transition-all duration-300",
@@ -185,35 +198,35 @@ export function FactoryOverview({
                       </div>
 
                       {hasTelemetry ? (
-                        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#262D38] pt-2.5 font-mono text-[11px] tabular-nums">
+                        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#263142] pt-2.5 font-mono text-[11px] tabular-nums">
                           <div className="flex justify-between">
-                            <span className="text-[#8B95A5]">RPM</span>
-                            <span className="text-[#E2E8F0]">
+                            <span className="text-[#94A3B8]">RPM</span>
+                            <span className="text-[#F8FAFC]">
                               {motor.rpm?.toFixed(0) ?? "-"}
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-[#8B95A5]">Temp</span>
-                            <span className="text-[#E2E8F0]">
+                            <span className="text-[#94A3B8]">Temp</span>
+                            <span className="text-[#F8FAFC]">
                               {motor.temperature_c?.toFixed(1) ?? "-"}°C
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-[#8B95A5]">Vib</span>
-                            <span className="text-[#E2E8F0]">
+                            <span className="text-[#94A3B8]">Vib</span>
+                            <span className="text-[#F8FAFC]">
                               {motor.vibration_rms?.toFixed(2) ?? "-"}
                             </span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-[#8B95A5]">Curr</span>
-                            <span className="text-[#E2E8F0]">
+                            <span className="text-[#94A3B8]">Curr</span>
+                            <span className="text-[#F8FAFC]">
                               {motor.current_a?.toFixed(1) ?? "-"}A
                             </span>
                           </div>
                         </div>
                       ) : (
-                        <div className="mt-3 flex items-center gap-1.5 border-t border-[#262D38] pt-2.5 text-[11px] text-[#64748B]">
-                          <Activity className="h-3 w-3" />
+                        <div className="mt-3 flex items-center gap-1.5 border-t border-[#263142] pt-2.5 text-[11px] text-[#94A3B8]">
+                          <Activity className="h-3 w-3" aria-hidden="true" />
                           <span>Awaiting telemetry frame</span>
                         </div>
                       )}

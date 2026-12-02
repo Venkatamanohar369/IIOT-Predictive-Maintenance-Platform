@@ -60,7 +60,7 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
           x="70"
           y="58"
           textAnchor="middle"
-          fill="#F1F5F9"
+          fill="#F8FAFC"
           className="font-mono text-[24px] font-bold tabular-nums"
         >
           {clamped.toFixed(1)}
@@ -70,12 +70,12 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
           y="74"
           textAnchor="middle"
           fill={strokeColor}
-          className="text-[11px] font-medium"
+          className="text-[11px] font-semibold"
         >
           {STATUS_LABELS[status]}
         </text>
       </svg>
-      <div className="mt-1 flex w-40 justify-between font-mono text-[10px] text-[#64748B] tabular-nums">
+      <div className="mt-1 flex w-40 justify-between font-mono text-[10px] text-[#94A3B8] tabular-nums">
         <span>0</span>
         <span>Warn 70</span>
         <span>100</span>

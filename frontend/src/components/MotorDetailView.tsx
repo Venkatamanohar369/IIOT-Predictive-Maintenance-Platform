@@ -4,8 +4,10 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
+  ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -34,6 +36,7 @@ interface MotorDetailViewProps {
   history: TelemetryHistoryPoint[];
   historyLoading: boolean;
   alerts: AlertRecord[];
+  paused?: boolean;
   onBack: () => void;
   onClearFault: (lineId: string, motorId: string) => Promise<void>;
   onAcknowledgeAlert: (alertId: number) => Promise<void>;
@@ -62,6 +65,7 @@ export function MotorDetailView({
   history,
   historyLoading,
   alerts,
+  paused = false,
   onBack,
   onClearFault,
   onAcknowledgeAlert,
@@ -82,6 +86,16 @@ export function MotorDetailView({
       rpm: Number(pt.rpm.toFixed(0)),
     }));
   }, [history]);
+
+  const vibSummary = useMemo(() => {
+    if (timeSeriesData.length === 0) return null;
+    const vals = timeSeriesData.map((d) => d.vibrationRms);
+    return {
+      min: Math.min(...vals),
+      max: Math.max(...vals),
+      latest: vals[vals.length - 1],
+    };
+  }, [timeSeriesData]);
 
   const waveformData = useMemo<WaveformPoint[]>(() => {
     if (!motor || motor.vibration_waveform.length === 0) return [];
@@ -104,7 +118,7 @@ export function MotorDetailView({
       <Panel>
         <PanelBody className="space-y-4">
           <Button variant="secondary" onClick={onBack}>
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Factory Overview
           </Button>
           <Skeleton className="h-64 w-full" />
@@ -139,12 +153,12 @@ export function MotorDetailView({
               onClick={onBack}
               data-testid="back-to-overview-btn"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Overview
             </Button>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-mono text-base font-bold text-[#F1F5F9]">
+                <h2 className="font-mono text-base font-bold text-[#F8FAFC]">
                   {motor.node_id}
                 </h2>
                 <StatusBadge
@@ -159,7 +173,7 @@ export function MotorDetailView({
                   {motor.status}
                 </StatusBadge>
               </div>
-              <p className="text-xs text-[#8B95A5]">
+              <p className="text-xs text-[#94A3B8]">
                 {lineMeta ? `${lineMeta.title} — ${lineMeta.role}` : motor.line_id}
               </p>
             </div>
@@ -170,7 +184,7 @@ export function MotorDetailView({
             disabled={clearing}
             onClick={() => void handleClear()}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             {clearing ? "Clearing..." : "Clear Motor Fault"}
           </Button>
         </PanelBody>
@@ -180,8 +194,10 @@ export function MotorDetailView({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Panel className="lg:col-span-4">
           <PanelHeader>
-            <h3 className="text-xs font-semibold text-[#F1F5F9]">3D Motor Twin</h3>
-            <span className="font-mono text-[11px] text-[#8B95A5]">
+            <h3 className="whitespace-nowrap text-xs font-semibold text-[#F8FAFC]">
+              3D Motor Twin
+            </h3>
+            <span className="whitespace-nowrap font-mono text-[11px] text-[#94A3B8]">
               Drag to orbit
             </span>
           </PanelHeader>
@@ -191,16 +207,17 @@ export function MotorDetailView({
               vibrationRms={motor.vibration_rms ?? 0.5}
               temperatureC={motor.temperature_c ?? 44}
               status={motor.status}
+              paused={paused}
             />
           </PanelBody>
         </Panel>
 
         <Panel className="lg:col-span-3">
           <PanelHeader>
-            <h3 className="whitespace-nowrap text-xs font-semibold text-[#F1F5F9]">
+            <h3 className="whitespace-nowrap text-xs font-semibold text-[#F8FAFC]">
               Health Score
             </h3>
-            <span className="whitespace-nowrap font-mono text-[11px] text-[#8B95A5]">
+            <span className="whitespace-nowrap font-mono text-[11px] text-[#94A3B8]">
               ML Score
             </span>
           </PanelHeader>
@@ -211,10 +228,10 @@ export function MotorDetailView({
 
         <Panel className="lg:col-span-5">
           <PanelHeader>
-            <h3 className="text-xs font-semibold text-[#F1F5F9]">
+            <h3 className="text-xs font-semibold text-[#F8FAFC]">
               Live Telemetry &amp; Spectral Features
             </h3>
-            <span className="font-mono text-[11px] text-[#8B95A5] tabular-nums">
+            <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
               {motor.last_seen
                 ? `Updated ${new Date(motor.last_seen).toLocaleTimeString()}`
                 : "Waiting for frame"}
@@ -252,16 +269,13 @@ export function MotorDetailView({
                   unit: "ratio",
                 },
               ].map((kpi) => (
-                <div
-                  key={kpi.label}
-                  className="well-3d rounded px-3 py-2"
-                >
-                  <div className="text-[11px] text-[#8B95A5]">{kpi.label}</div>
+                <div key={kpi.label} className="well-3d rounded px-3 py-2">
+                  <div className="text-[11px] text-[#94A3B8]">{kpi.label}</div>
                   <div className="mt-0.5 flex items-baseline gap-1 font-mono tabular-nums">
-                    <span className="text-base font-bold text-[#F1F5F9]">
+                    <span className="text-base font-bold text-[#F8FAFC]">
                       {kpi.value}
                     </span>
-                    <span className="text-[11px] text-[#64748B]">{kpi.unit}</span>
+                    <span className="text-[11px] text-[#94A3B8]">{kpi.unit}</span>
                   </div>
                 </div>
               ))}
@@ -275,29 +289,41 @@ export function MotorDetailView({
         <Panel>
           <PanelHeader>
             <div>
-              <h3 className="text-xs font-semibold text-[#F1F5F9]">
+              <h3 className="text-xs font-semibold text-[#F8FAFC]">
                 Live Vibration ({vibMode === "trend" ? "RMS Trend" : "256-Sample Burst"})
               </h3>
+              {vibMode === "trend" && vibSummary && (
+                <p className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                  Min {vibSummary.min.toFixed(2)} · Max {vibSummary.max.toFixed(2)} · Now{" "}
+                  {vibSummary.latest.toFixed(2)} mm/s
+                </p>
+              )}
             </div>
-            <div className="flex rounded border border-[#262D38] bg-[#090B0E] p-0.5 text-[11px]">
+            <div
+              className="flex rounded border border-[#263142] bg-[#07090D] p-0.5 text-[11px]"
+              role="group"
+              aria-label="Vibration display mode"
+            >
               <button
                 type="button"
+                aria-pressed={vibMode === "trend"}
                 onClick={() => setVibMode("trend")}
                 className={
                   vibMode === "trend"
-                    ? "cursor-pointer rounded bg-[#181D26] px-2 py-0.5 font-medium text-[#F1F5F9]"
-                    : "cursor-pointer rounded px-2 py-0.5 text-[#8B95A5]"
+                    ? "cursor-pointer rounded bg-[#161D28] px-2 py-0.5 font-medium text-[#F8FAFC]"
+                    : "cursor-pointer rounded px-2 py-0.5 text-[#94A3B8] hover:text-[#F8FAFC]"
                 }
               >
                 RMS Trend
               </button>
               <button
                 type="button"
+                aria-pressed={vibMode === "waveform"}
                 onClick={() => setVibMode("waveform")}
                 className={
                   vibMode === "waveform"
-                    ? "cursor-pointer rounded bg-[#181D26] px-2 py-0.5 font-medium text-[#F1F5F9]"
-                    : "cursor-pointer rounded px-2 py-0.5 text-[#8B95A5]"
+                    ? "cursor-pointer rounded bg-[#161D28] px-2 py-0.5 font-medium text-[#F8FAFC]"
+                    : "cursor-pointer rounded px-2 py-0.5 text-[#94A3B8] hover:text-[#F8FAFC]"
                 }
               >
                 512Hz Burst
@@ -310,26 +336,27 @@ export function MotorDetailView({
             ) : vibMode === "trend" ? (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={timeSeriesData}>
-                  <CartesianGrid stroke="#1E2530" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#1E293B" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="time"
-                    stroke="#64748B"
+                    stroke="#94A3B8"
                     tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                     minTickGap={24}
                   />
                   <YAxis
-                    stroke="#64748B"
+                    stroke="#94A3B8"
                     tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                     width={42}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#11151B",
-                      borderColor: "#262D38",
+                      backgroundColor: "#0F141C",
+                      borderColor: "#263142",
                       fontSize: "11px",
                       fontFamily: "JetBrains Mono",
                     }}
                   />
+                  <Legend wrapperStyle={{ fontSize: "11px", fontFamily: "JetBrains Mono" }} />
                   <Line
                     type="monotone"
                     dataKey="vibrationRms"
@@ -344,7 +371,8 @@ export function MotorDetailView({
                     dataKey="vibrationPeak"
                     name="Peak (mm/s)"
                     stroke="#F59E0B"
-                    strokeWidth={1.25}
+                    strokeWidth={1.4}
+                    strokeDasharray="4 3"
                     dot={false}
                     isAnimationActive={false}
                   />
@@ -353,21 +381,21 @@ export function MotorDetailView({
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={waveformData}>
-                  <CartesianGrid stroke="#1E2530" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#1E293B" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="sample"
-                    stroke="#64748B"
+                    stroke="#94A3B8"
                     tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                   />
                   <YAxis
-                    stroke="#64748B"
+                    stroke="#94A3B8"
                     tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                     width={42}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#11151B",
-                      borderColor: "#262D38",
+                      backgroundColor: "#0F141C",
+                      borderColor: "#263142",
                       fontSize: "11px",
                       fontFamily: "JetBrains Mono",
                     }}
@@ -375,7 +403,7 @@ export function MotorDetailView({
                   <Line
                     type="monotone"
                     dataKey="amplitude"
-                    name="mm/s"
+                    name="Amplitude (mm/s)"
                     stroke="#06B6D4"
                     strokeWidth={1.5}
                     dot={false}
@@ -389,40 +417,49 @@ export function MotorDetailView({
 
         <Panel>
           <PanelHeader>
-            <h3 className="text-xs font-semibold text-[#F1F5F9]">
-              FFT Frequency Spectrum (0–256 Hz)
-            </h3>
-            <span className="font-mono text-[11px] text-[#8B95A5] tabular-nums">
-              1x={f1Hz.toFixed(1)}Hz · 2x={f2Hz.toFixed(1)}Hz
-            </span>
+            <div>
+              <h3 className="text-xs font-semibold text-[#F8FAFC]">
+                FFT Frequency Spectrum (0–256 Hz)
+              </h3>
+              <p className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                1x={f1Hz.toFixed(1)}Hz · 2x={f2Hz.toFixed(1)}Hz · Bearing HF=120–256Hz
+              </p>
+            </div>
           </PanelHeader>
           <PanelBody className="h-64">
             {spectrumData.length === 0 ? (
-              <div className="flex h-full items-center justify-center text-xs text-[#64748B]">
+              <div className="flex h-full items-center justify-center text-xs text-[#94A3B8]">
                 Waiting for FFT bins
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={spectrumData}>
-                  <CartesianGrid stroke="#1E2530" strokeDasharray="3 3" />
+                  <CartesianGrid stroke="#1E293B" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="hz"
-                    stroke="#64748B"
+                    stroke="#94A3B8"
                     tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                     unit="Hz"
                   />
                   <YAxis
-                    stroke="#64748B"
+                    stroke="#94A3B8"
                     tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                     width={42}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#11151B",
-                      borderColor: "#262D38",
+                      backgroundColor: "#0F141C",
+                      borderColor: "#263142",
                       fontSize: "11px",
                       fontFamily: "JetBrains Mono",
                     }}
+                  />
+                  <ReferenceArea
+                    x1={120}
+                    x2={256}
+                    fill="#EF4444"
+                    fillOpacity={0.07}
+                    label={{ value: "Bearing HF", fill: "#FCA5A5", fontSize: 10, position: "insideTopRight" }}
                   />
                   <ReferenceLine
                     x={Math.round(f1Hz / 2) * 2}
@@ -456,11 +493,11 @@ export function MotorDetailView({
       {/* Temperature Trend */}
       <Panel>
         <PanelHeader>
-          <h3 className="text-xs font-semibold text-[#F1F5F9]">
+          <h3 className="text-xs font-semibold text-[#F8FAFC]">
             Winding Temperature Trend (°C)
           </h3>
-          <span className="font-mono text-[11px] text-[#8B95A5] tabular-nums">
-            Last {timeSeriesData.length} samples
+          <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+            Last {timeSeriesData.length} samples · Limit 75°C
           </span>
         </PanelHeader>
         <PanelBody className="h-52">
@@ -469,28 +506,33 @@ export function MotorDetailView({
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={timeSeriesData}>
-                <CartesianGrid stroke="#1E2530" strokeDasharray="3 3" />
+                <CartesianGrid stroke="#1E293B" strokeDasharray="3 3" />
                 <XAxis
                   dataKey="time"
-                  stroke="#64748B"
+                  stroke="#94A3B8"
                   tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                   minTickGap={24}
                 />
                 <YAxis
-                  stroke="#64748B"
+                  stroke="#94A3B8"
                   domain={["auto", "auto"]}
                   tick={{ fontSize: 10, fontFamily: "JetBrains Mono" }}
                   width={42}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#11151B",
-                    borderColor: "#262D38",
+                    backgroundColor: "#0F141C",
+                    borderColor: "#263142",
                     fontSize: "11px",
                     fontFamily: "JetBrains Mono",
                   }}
                 />
-                <ReferenceLine y={75} stroke="#EF4444" strokeDasharray="4 4" />
+                <ReferenceLine
+                  y={75}
+                  stroke="#EF4444"
+                  strokeDasharray="4 4"
+                  label={{ value: "75°C Limit", fill: "#FCA5A5", fontSize: 10, position: "insideTopRight" }}
+                />
                 <Line
                   type="monotone"
                   dataKey="temperatureC"
@@ -509,34 +551,34 @@ export function MotorDetailView({
       {/* Motor Alert History Table */}
       <Panel>
         <PanelHeader>
-          <h3 className="text-xs font-semibold text-[#F1F5F9]">
+          <h3 className="text-xs font-semibold text-[#F8FAFC]">
             Motor Alert History
           </h3>
-          <span className="font-mono text-[11px] text-[#8B95A5] tabular-nums">
+          <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
             {motorAlerts.length} events
           </span>
         </PanelHeader>
         <PanelBody className="p-0">
           {motorAlerts.length === 0 ? (
-            <div className="flex items-center justify-center gap-2 py-8 text-xs text-[#8B95A5]">
-              <ShieldCheck className="h-4 w-4 text-[#10B981]" />
+            <div className="flex items-center justify-center gap-2 py-8 text-xs text-[#94A3B8]">
+              <ShieldCheck className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
               <span>No alerts recorded for {motor.node_id}.</span>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#262D38] bg-[#0D1015] text-[11px] text-[#8B95A5]">
+                  <tr className="border-b border-[#263142] bg-[#0B0F17] text-[11px] text-[#94A3B8]">
                     <th className="px-4 py-2 font-medium">Severity</th>
                     <th className="px-4 py-2 font-medium">Timestamp</th>
                     <th className="px-4 py-2 font-medium">Score</th>
                     <th className="px-4 py-2 font-medium">Diagnosis</th>
-                    <th className="px-4 py-2 font-medium text-right">Action</th>
+                    <th className="px-4 py-2 text-right font-medium">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262D38]">
+                <tbody className="divide-y divide-[#263142]">
                   {motorAlerts.map((a) => (
-                    <tr key={a.id} className="hover:bg-[#181D26]/60">
+                    <tr key={a.id} className="hover:bg-[#161D28]/60">
                       <td className="px-4 py-2.5">
                         <StatusBadge
                           tone={a.severity === "critical" ? "critical" : "warning"}
@@ -544,17 +586,17 @@ export function MotorDetailView({
                           {a.severity}
                         </StatusBadge>
                       </td>
-                      <td className="px-4 py-2.5 font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                      <td className="px-4 py-2.5 font-mono text-[11px] text-[#CBD5E1] tabular-nums">
                         {new Date(a.created_at).toLocaleString()}
                       </td>
-                      <td className="px-4 py-2.5 font-mono text-[#F1F5F9] tabular-nums">
+                      <td className="px-4 py-2.5 font-mono text-[#F8FAFC] tabular-nums">
                         {a.health_score.toFixed(1)}
                       </td>
                       <td className="px-4 py-2.5 text-[#CBD5E1]">{a.message}</td>
                       <td className="px-4 py-2.5 text-right">
                         {a.acknowledged ? (
                           <span className="inline-flex items-center gap-1 text-[11px] text-[#34D399]">
-                            <Check className="h-3 w-3" />
+                            <Check className="h-3 w-3" aria-hidden="true" />
                             Acked
                           </span>
                         ) : (
