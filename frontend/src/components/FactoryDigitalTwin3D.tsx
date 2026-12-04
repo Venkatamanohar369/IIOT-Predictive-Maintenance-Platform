@@ -247,7 +247,7 @@ export function FactoryDigitalTwin3D({
         lineGroup.add(roller);
       }
 
-      for (let mx = -6.8; mx <= 6.8; mx += 1.7) {
+      for (let mx = -6.8; mx < 6.8; mx += 1.7) {
         const marker = new THREE.Mesh(markerGeo, slatMat);
         marker.position.set(mx, 0.525, 0);
         lineGroup.add(marker);
@@ -450,9 +450,9 @@ export function FactoryDigitalTwin3D({
     const syncRigAppearance = (elapsed: number, dt: number, animateMotion: boolean) => {
       if (animateMotion) {
         for (const marker of beltMarkers) {
-          marker.position.x += dt * 1.1;
-          if (marker.position.x > 6.8) {
-            marker.position.x = -6.8;
+          marker.position.x -= dt * 1.1;
+          if (marker.position.x < -6.8) {
+            marker.position.x += 13.6;
           }
         }
       }

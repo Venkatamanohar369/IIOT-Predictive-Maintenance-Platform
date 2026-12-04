@@ -475,23 +475,15 @@ export function App() {
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
+            <span className="hidden items-center gap-3 pr-1 font-mono text-[11px] text-[#BAE6FD] tabular-nums md:inline-flex">
+              <span>{demoMode ? "Edge Sim: browser-fft" : `TSDB: ${tsBackend}`}</span>
+              {lastUpdated && <span>Tick {lastUpdated}</span>}
+            </span>
+
             <StatusBadge tone="neutral" className="font-mono tabular-nums">
               <Activity className="h-3 w-3 text-[#06B6D4]" aria-hidden="true" />
               {fleetStats.onlineCount}/{fleetStats.totalCount} online
             </StatusBadge>
-
-            <StatusBadge tone="neutral" className="hidden font-mono sm:inline-flex">
-              {demoMode ? "Edge Sim: browser-fft" : `TSDB: ${tsBackend}`}
-            </StatusBadge>
-
-            {lastUpdated && (
-              <StatusBadge
-                tone="neutral"
-                className="hidden font-mono text-[#4A6E92] tabular-nums md:inline-flex"
-              >
-                Tick {lastUpdated}
-              </StatusBadge>
-            )}
 
             {unackAlertCount > 0 && (
               <StatusBadge
@@ -573,8 +565,10 @@ export function App() {
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
             <div>
-              <span className="text-[11px] text-[#4A6E92]">Fleet Health</span>
-              <div className="font-mono text-lg font-bold text-[#0A3566] tabular-nums">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A6E92]">
+                Fleet Health
+              </span>
+              <div className="mt-0.5 font-mono text-lg font-bold text-[#0A3566] tabular-nums">
                 {fleetStats.avgHealth === null ? "—" : `${fleetStats.avgHealth.toFixed(1)}%`}
               </div>
             </div>
@@ -583,8 +577,10 @@ export function App() {
 
           <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
             <div>
-              <span className="text-[11px] text-[#4A6E92]">Peak Vibration</span>
-              <div className="font-mono text-lg font-bold text-[#0A3566] tabular-nums">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A6E92]">
+                Peak Vibration
+              </span>
+              <div className="mt-0.5 font-mono text-lg font-bold text-[#0A3566] tabular-nums">
                 {fleetStats.peakVib.toFixed(2)}{" "}
                 <span className="text-xs font-normal text-[#4A6E92]">mm/s</span>
               </div>
@@ -594,8 +590,10 @@ export function App() {
 
           <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
             <div>
-              <span className="text-[11px] text-[#4A6E92]">Max Winding Temp</span>
-              <div className="font-mono text-lg font-bold text-[#0A3566] tabular-nums">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A6E92]">
+                Max Winding Temp
+              </span>
+              <div className="mt-0.5 font-mono text-lg font-bold text-[#0A3566] tabular-nums">
                 {fleetStats.maxTemp.toFixed(1)}{" "}
                 <span className="text-xs font-normal text-[#4A6E92]">°C</span>
               </div>
@@ -605,12 +603,14 @@ export function App() {
 
           <div className="panel-3d flex items-center justify-between rounded-md px-4 py-3">
             <div>
-              <span className="text-[11px] text-[#4A6E92]">Active Alerts</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4A6E92]">
+                Active Alerts
+              </span>
               <div
                 className={
                   unackAlertCount > 0
-                    ? "font-mono text-lg font-bold text-[#B91C1C] tabular-nums"
-                    : "font-mono text-lg font-bold text-[#047857] tabular-nums"
+                    ? "mt-0.5 font-mono text-lg font-bold text-[#B91C1C] tabular-nums"
+                    : "mt-0.5 font-mono text-lg font-bold text-[#047857] tabular-nums"
                 }
               >
                 {unackAlertCount}

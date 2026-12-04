@@ -41,11 +41,6 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
         role="img"
         aria-label={`Motor health score ${clamped.toFixed(1)} out of 100 (${STATUS_LABELS[status]})`}
       >
-        <defs>
-          <filter id="gauge-bevel" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="1" stdDeviation="1.2" floodColor="#0A4A8F" floodOpacity="0.28" />
-          </filter>
-        </defs>
         <path
           d="M 14 74 A 56 56 0 0 1 126 74"
           fill="none"
@@ -60,7 +55,6 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeDasharray={`${filled} ${circumference}`}
-          filter="url(#gauge-bevel)"
           style={{ transition: "stroke-dasharray 250ms ease, stroke 250ms ease" }}
         />
         <text

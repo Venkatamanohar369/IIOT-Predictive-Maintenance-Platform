@@ -12,7 +12,7 @@ export function PanelHeader({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 rounded-t-md border-b border-[#BBDDEA] bg-gradient-to-r from-[#DDF1F8] to-[#EAF8FC] px-4 py-3",
+        "flex items-center justify-between gap-2 rounded-t-md border-b border-[#BBDDEA] bg-[#F2FAFD] px-4 py-2.5",
         className
       )}
       {...props}
@@ -42,7 +42,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]",
+        "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium",
         TONE_CLASSES[tone],
         className
       )}
