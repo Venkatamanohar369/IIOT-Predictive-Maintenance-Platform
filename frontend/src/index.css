@@ -6,23 +6,32 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/*
+  Palette: Cyan / White / Blue (light theme)
+  - cyan  : brand accent, focus rings, primary actions
+  - white : cards and panels
+  - blue  : headings, body text and the top bar (deep, but never near-black)
+  Status colors (green / amber / red) are kept for operational meaning.
+*/
 :root {
-  --bg-canvas: #07090d;
-  --bg-surface: #0f141c;
-  --bg-elevated: #161d28;
-  --border-subtle: #263142;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  color-scheme: light;
+  --bg-canvas: #eaf6fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3fafd;
+  --bg-well: #e6f4fa;
+  --border-subtle: #bbddea;
+  --text-primary: #0a3566;
+  --text-secondary: #1f4e82;
+  --text-muted: #4a6e92;
+  --blue-main: #0a4a8f;
+  --blue-main-hover: #0d5cb0;
   --accent: #06b6d4;
+  --accent-strong: #0891b2;
+  --accent-text: #0e7490;
   --status-healthy: #10b981;
   --status-warning: #f59e0b;
   --status-critical: #ef4444;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
+  --shadow-rgb: 10, 74, 143;
 }
 
 * {
@@ -32,8 +41,16 @@
 body {
   margin: 0;
   background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(900px 400px at -10% 0%, rgba(10, 74, 143, 0.08), transparent 55%);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(6, 182, 212, 0.3);
 }
 
 .font-display {
@@ -44,39 +61,30 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* OLED dark machined-chassis 3D depth with WCAG-clear border contrast */
+/* Clean white card with a soft blue-tinted lift */
 .panel-3d {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-    0 12px 28px -12px rgba(0, 0, 0, 0.88);
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 24px -14px rgba(var(--shadow-rgb), 0.35);
 }
 
 .well-3d {
-  background-color: #090c12;
-  border: 1px solid #1e293b;
-  box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.82),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  background-color: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 3px rgba(var(--shadow-rgb), 0.1);
 }
 
 .tile-3d {
   background-color: var(--bg-elevated);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-    0 6px 14px -4px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 4px 12px -6px rgba(var(--shadow-rgb), 0.35);
   transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .tile-3d:hover {
   transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-    0 10px 22px -6px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 12px 22px -10px rgba(var(--shadow-rgb), 0.45);
 }
 
 .tile-3d:active {
@@ -85,42 +93,30 @@ body {
 
 .btn-3d {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 3px rgba(var(--shadow-rgb), 0.22);
 }
 
 .btn-3d:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 2px 4px rgba(var(--shadow-rgb), 0.28);
 }
 
 @keyframes alert-pulse-ring {
   0%, 100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 0 0 rgba(239, 68, 68, 0.45),
-      0 8px 18px -4px rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4), 0 6px 16px -6px rgba(239, 68, 68, 0.3);
   }
   50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 0 4px rgba(239, 68, 68, 0.14),
-      0 8px 22px -4px rgba(239, 68, 68, 0.45);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14), 0 8px 20px -6px rgba(239, 68, 68, 0.45);
   }
 }
 
 @keyframes warning-pulse-ring {
   0%, 100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 0 0 rgba(245, 158, 11, 0.36),
-      0 8px 18px -4px rgba(245, 158, 11, 0.24);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.38), 0 6px 16px -6px rgba(245, 158, 11, 0.28);
   }
   50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 0 4px rgba(245, 158, 11, 0.1),
-      0 8px 22px -4px rgba(245, 158, 11, 0.36);
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.14), 0 8px 20px -6px rgba(245, 158, 11, 0.4);
   }
 }
 
@@ -130,6 +126,12 @@ body {
 
 .pulse-warning {
   animation: warning-pulse-ring 2.2s ease-in-out infinite;
+}
+
+/* Slim, on-palette scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9cccdd transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

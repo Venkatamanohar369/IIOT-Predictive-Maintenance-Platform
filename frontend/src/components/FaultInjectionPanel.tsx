@@ -76,18 +76,18 @@ export function FaultInjectionPanel({
       <PanelHeader>
         <div className="flex items-center gap-2">
           <Flame className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
-          <h2 className="font-display text-xs font-semibold tracking-wide text-[#F8FAFC] sm:text-sm">
+          <h2 className="font-display text-xs font-semibold tracking-wide text-[#0A3566] sm:text-sm">
             Fault Injection
           </h2>
         </div>
-        <span className="text-[11px] text-[#94A3B8]">Demo Controls</span>
+        <span className="text-[11px] text-[#4A6E92]">Demo Controls</span>
       </PanelHeader>
 
       <PanelBody className="space-y-3">
         <div>
           <label
             htmlFor="fault-motor-select"
-            className="mb-1 block text-xs font-medium text-[#CBD5E1]"
+            className="mb-1 block text-xs font-medium text-[#1F4E82]"
           >
             Target Motor
           </label>
@@ -115,7 +115,7 @@ export function FaultInjectionPanel({
         <div>
           <label
             htmlFor="fault-type-select"
-            className="mb-1 block text-xs font-medium text-[#CBD5E1]"
+            className="mb-1 block text-xs font-medium text-[#1F4E82]"
           >
             Fault Mode
           </label>
@@ -131,7 +131,7 @@ export function FaultInjectionPanel({
             ))}
           </SelectControl>
           {selectedFaultInfo && (
-            <p className="mt-1 text-[11px] text-[#94A3B8]">
+            <p className="mt-1 text-[11px] text-[#4A6E92]">
               {selectedFaultInfo.description}
             </p>
           )}
@@ -139,10 +139,10 @@ export function FaultInjectionPanel({
 
         <div>
           <div className="mb-1 flex items-center justify-between text-xs">
-            <label htmlFor="fault-severity-range" className="font-medium text-[#CBD5E1]">
+            <label htmlFor="fault-severity-range" className="font-medium text-[#1F4E82]">
               Severity
             </label>
-            <span className="font-mono text-[#22D3EE] tabular-nums">
+            <span className="font-mono text-[#0E7490] tabular-nums">
               {Math.round(severity * 100)}%
             </span>
           </div>
@@ -187,8 +187,8 @@ export function FaultInjectionPanel({
             aria-live="polite"
             className={
               feedback.kind === "ok"
-                ? "rounded border border-[#10B981]/35 bg-[#10B981]/12 px-2.5 py-1.5 text-[11px] text-[#34D399]"
-                : "rounded border border-[#EF4444]/45 bg-[#EF4444]/12 px-2.5 py-1.5 text-[11px] text-[#FCA5A5]"
+                ? "rounded border border-[#10B981]/35 bg-[#10B981]/12 px-2.5 py-1.5 text-[11px] text-[#047857]"
+                : "rounded border border-[#EF4444]/45 bg-[#EF4444]/12 px-2.5 py-1.5 text-[11px] text-[#B91C1C]"
             }
           >
             {feedback.text}

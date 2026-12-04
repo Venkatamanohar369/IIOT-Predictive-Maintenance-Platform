@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+MAX_WAVEFORM_SAMPLES = 4096
 
 
 class MotorHealthStatus(str, Enum):
@@ -36,8 +38,24 @@ class TelemetryIn(BaseModel):
     current_a: float
     vibration_rms: float
     vibration_peak: float
-    sample_rate_hz: int = 512
-    vibration_waveform: list[float] = Field(default_factory=list)
+    sample_rate_hz: int = Field(default=512, gt=0, le=100_000)
+    vibration_waveform: list[float] = Field(
+        default_factory=list, max_length=MAX_WAVEFORM_SAMPLES
+    )
+
+    @field_validator("timestamp")
+    @classmethod
+    def _assume_utc_when_naive(cls, value: datetime) -> datetime:
+        # Naive timestamps would otherwise be interpreted as *local* time by
+        # `astimezone()` and shift history queries / Influx points.
+        return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value
+
+    @model_validator(mode="after")
+    def _node_id_matches_line_and_motor(self) -> "TelemetryIn":
+        expected = f"{self.line_id}/{self.motor_id}"
+        if self.node_id != expected:
+            raise ValueError(f"node_id {self.node_id!r} must equal {expected!r}")
+        return self
 
 
 class TelemetryHistoryPoint(BaseModel):
@@ -97,7 +115,7 @@ class FaultInjectProxyRequest(BaseModel):
 
     line_id: str
     motor_id: str
-    fault_type: str
+    fault_type: Literal["bearing_wear", "overheating", "misalignment", "sudden_failure"]
     severity: float = Field(default=0.8, ge=0.1, le=1.0)
     duration_s: float | None = Field(default=None, gt=0)
 

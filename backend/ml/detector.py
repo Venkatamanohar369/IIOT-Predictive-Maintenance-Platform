@@ -68,9 +68,15 @@ class AnomalyDetector:
         self.is_fitted = False
         self.training_samples = 0
 
+        loaded = False
         if model_path and Path(model_path).exists():
-            self.load(model_path)
-        else:
+            try:
+                self.load(model_path)
+                loaded = True
+            except Exception as exc:  # corrupt file, sklearn upgrade, changed ML_WINDOW_FRAMES...
+                logger.warning("Ignoring unusable model at %s (%s); retraining", model_path, exc)
+                self.is_fitted = False
+        if not loaded:
             self.fit_synthetic_healthy()
             if model_path:
                 self.save(model_path)
@@ -242,6 +248,12 @@ class AnomalyDetector:
 
     def load(self, path: str) -> None:
         bundle = joblib.load(path)
+        saved_window = int(bundle.get("window_frames", self.extractor.window_frames))
+        if saved_window != self.extractor.window_frames:
+            raise ValueError(
+                f"model trained with window_frames={saved_window}, "
+                f"configured {self.extractor.window_frames}"
+            )
         self.scaler = bundle["scaler"]
         self.model = bundle["model"]
         self.training_samples = int(bundle.get("training_samples", 0))

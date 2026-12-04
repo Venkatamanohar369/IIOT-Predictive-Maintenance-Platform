@@ -49,7 +49,7 @@ export function MotorTwin3D({
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.0;
 
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
@@ -66,7 +66,7 @@ export function MotorTwin3D({
     };
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090c12);
+    scene.background = new THREE.Color(0xe6f5fa);
 
     const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 50);
     camera.position.set(2.45, 1.65, 2.55);
@@ -76,28 +76,28 @@ export function MotorTwin3D({
     controls.enableZoom = false;
     controls.target.set(0, 0.45, 0);
 
-    scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x0f172a, 0.95));
-    const key = new THREE.DirectionalLight(0xffffff, 1.9);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9cccdd, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.7);
     key.position.set(3, 5, 4);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x06b6d4, 0.85);
+    const rim = new THREE.DirectionalLight(0x06b6d4, 0.7);
     rim.position.set(-4, 2, -3);
     scene.add(rim);
 
-    const grid = new THREE.GridHelper(6, 12, 0x263142, 0x151c27);
+    const grid = new THREE.GridHelper(6, 12, 0x6db5ce, 0xbbddea);
     scene.add(grid);
 
     const motorGroup = new THREE.Group();
     motorGroup.position.y = 0.55;
 
     const baseMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x1e2633, metalness: 0.7, roughness: 0.35 })
+      new THREE.MeshStandardMaterial({ color: 0x0a4a8f, metalness: 0.55, roughness: 0.4 })
     );
     const statorMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.72, roughness: 0.3 })
+      new THREE.MeshStandardMaterial({ color: 0x2f7fc1, metalness: 0.5, roughness: 0.35 })
     );
     const steelMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.18 })
+      new THREE.MeshStandardMaterial({ color: 0xe8f1f7, metalness: 0.85, roughness: 0.22 })
     );
     const beaconMat = trackMat(
       new THREE.MeshStandardMaterial({
@@ -243,7 +243,7 @@ export function MotorTwin3D({
 
   if (webglUnavailable) {
     return (
-      <div className="well-3d flex h-44 items-center justify-center rounded text-xs text-[#94A3B8]">
+      <div className="well-3d flex h-44 items-center justify-center rounded text-xs text-[#4A6E92]">
         3D Motor Inspector (WebGL unavailable)
       </div>
     );

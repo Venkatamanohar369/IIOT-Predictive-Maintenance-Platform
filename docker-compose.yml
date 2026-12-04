@@ -37,6 +37,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     container_name: iiot-backend
+    restart: unless-stopped
     ports:
       - "8000:8000"
     environment:
@@ -61,6 +62,12 @@ services:
       ML_MODEL_PATH: ${ML_MODEL_PATH:-/app/data/isolation_forest.joblib}
     volumes:
       - backend_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
     depends_on:
       mosquitto:
         condition: service_healthy
@@ -72,6 +79,7 @@ services:
       context: .
       dockerfile: simulator/Dockerfile
     container_name: iiot-simulator
+    restart: unless-stopped
     ports:
       - "8100:8100"
     environment:
@@ -92,10 +100,12 @@ services:
       context: .
       dockerfile: frontend/Dockerfile
     container_name: iiot-frontend
+    restart: unless-stopped
     ports:
       - "5173:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
 volumes:
   influxdb_data:

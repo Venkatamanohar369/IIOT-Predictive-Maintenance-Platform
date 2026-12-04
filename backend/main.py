@@ -101,6 +101,7 @@ def create_app(settings: BackendSettings | None = None) -> FastAPI:
         finally:
             if mqtt_sub is not None:
                 mqtt_sub.stop()
+            ingestion.close()
             ts_store.close()
             sqlite_store.close()
 
@@ -126,7 +127,7 @@ def create_app(settings: BackendSettings | None = None) -> FastAPI:
             "health_url": "/api/health",
             "motors_url": "/api/motors",
             "ws_url": "/ws/telemetry",
-            "note": "Live React dashboard UI will be built in Phase 4.",
+            "dashboard": "Served by the frontend container on :5173 (or `npm run dev`).",
         }
 
     @app.get("/api/health")
@@ -227,31 +228,38 @@ def create_app(settings: BackendSettings | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail=f"Alert {alert_id} not found")
         return alert
 
-    @app.post("/api/simulator/faults/inject")
-    async def proxy_inject_fault(request: FaultInjectProxyRequest) -> dict[str, object]:
+    async def _proxy_to_simulator(path: str, body: dict[str, object]) -> dict[str, object]:
+        """Forward a control call; surface simulator 4xx errors instead of masking them as 502."""
         try:
             async with httpx.AsyncClient(base_url=cfg.simulator_api_url, timeout=5.0) as client:
-                resp = await client.post("/faults/inject", json=request.model_dump())
-                resp.raise_for_status()
-                return resp.json()
+                resp = await client.post(path, json=body)
         except httpx.HTTPError as exc:
             raise HTTPException(
                 status_code=502,
-                detail=f"Simulator control API unavailable at {cfg.simulator_api_url}: {exc}",
+                detail=f"Simulator control API unavailable at {cfg.simulator_api_url}: {exc!r}",
             ) from exc
+
+        if 400 <= resp.status_code < 500:
+            try:
+                err_body = resp.json()
+                detail = err_body.get("detail", resp.text) if isinstance(err_body, dict) else resp.text
+            except ValueError:
+                detail = resp.text
+            raise HTTPException(status_code=resp.status_code, detail=detail)
+        if resp.status_code >= 500:
+            raise HTTPException(
+                status_code=502,
+                detail=f"Simulator control API error ({resp.status_code})",
+            )
+        return resp.json()
+
+    @app.post("/api/simulator/faults/inject")
+    async def proxy_inject_fault(request: FaultInjectProxyRequest) -> dict[str, object]:
+        return await _proxy_to_simulator("/faults/inject", request.model_dump())
 
     @app.post("/api/simulator/faults/clear")
     async def proxy_clear_faults(request: FaultClearProxyRequest) -> dict[str, object]:
-        try:
-            async with httpx.AsyncClient(base_url=cfg.simulator_api_url, timeout=5.0) as client:
-                resp = await client.post("/faults/clear", json=request.model_dump())
-                resp.raise_for_status()
-                return resp.json()
-        except httpx.HTTPError as exc:
-            raise HTTPException(
-                status_code=502,
-                detail=f"Simulator control API unavailable at {cfg.simulator_api_url}: {exc}",
-            ) from exc
+        return await _proxy_to_simulator("/faults/clear", request.model_dump())
 
     @app.websocket("/ws/telemetry")
     async def websocket_telemetry(

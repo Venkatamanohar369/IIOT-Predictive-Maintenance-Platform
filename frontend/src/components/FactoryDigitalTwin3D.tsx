@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box, Eye } from "lucide-react";
@@ -54,7 +54,11 @@ export function FactoryDigitalTwin3D({
   const onSelectRef = useRef(onSelectMotor);
   const cameraPresetFnRef = useRef<((preset: CameraPreset) => void) | null>(null);
 
-  const [hoveredMotor, setHoveredMotor] = useState<MotorSnapshot | null>(null);
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const hoveredMotor = useMemo(
+    () => (hoveredNodeId ? motors.find((m) => m.node_id === hoveredNodeId) ?? null : null),
+    [hoveredNodeId, motors]
+  );
   const [webglUnavailable, setWebglUnavailable] = useState<boolean>(false);
   const [preset, setPreset] = useState<CameraPreset>("iso");
 
@@ -93,7 +97,7 @@ export function FactoryDigitalTwin3D({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.0;
 
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
@@ -110,8 +114,8 @@ export function FactoryDigitalTwin3D({
     };
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070a0f);
-    scene.fog = new THREE.Fog(0x070a0f, 20, 42);
+    scene.background = new THREE.Color(0xe6f5fa);
+    scene.fog = new THREE.Fog(0xe6f5fa, 24, 50);
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
     camera.position.set(11.5, 9.2, 12.2);
@@ -137,9 +141,9 @@ export function FactoryDigitalTwin3D({
     };
 
     // Studio industrial 3-point lighting
-    scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x0f172a, 0.85));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9cccdd, 1.2));
 
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 1.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(9, 14, 8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -151,7 +155,7 @@ export function FactoryDigitalTwin3D({
     keyLight.shadow.camera.bottom = -10;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x06b6d4, 0.8);
+    const rimLight = new THREE.DirectionalLight(0x06b6d4, 0.6);
     rimLight.position.set(-10, 6, -9);
     scene.add(rimLight);
 
@@ -160,9 +164,11 @@ export function FactoryDigitalTwin3D({
       trackGeo(new THREE.PlaneGeometry(36, 26)),
       trackMat(
         new THREE.MeshStandardMaterial({
-          color: 0x0a0e15,
-          roughness: 0.92,
-          metalness: 0.1,
+          color: 0xe3f5fb,
+          emissive: 0xc9ebf6,
+          emissiveIntensity: 0.55,
+          roughness: 0.9,
+          metalness: 0.02,
         })
       )
     );
@@ -170,28 +176,28 @@ export function FactoryDigitalTwin3D({
     floorMesh.receiveShadow = true;
     scene.add(floorMesh);
 
-    const grid = new THREE.GridHelper(28, 28, 0x263142, 0x151c27);
+    const grid = new THREE.GridHelper(28, 28, 0x6db5ce, 0xcfe8f2);
     grid.position.y = 0.005;
     scene.add(grid);
 
     // Shared materials
     const railMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x273140, metalness: 0.72, roughness: 0.34 })
+      new THREE.MeshStandardMaterial({ color: 0x2f6aa8, metalness: 0.5, roughness: 0.38 })
     );
     const beltMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x11161f, metalness: 0.15, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0x0a4a8f, metalness: 0.1, roughness: 0.8 })
     );
     const slatMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.5 })
+      new THREE.MeshStandardMaterial({ color: 0x67e8f9, metalness: 0.2, roughness: 0.45 })
     );
     const rollerMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.8, roughness: 0.25 })
+      new THREE.MeshStandardMaterial({ color: 0xa9c8de, metalness: 0.7, roughness: 0.3 })
     );
     const endBellMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0x1e2633, metalness: 0.65, roughness: 0.38 })
+      new THREE.MeshStandardMaterial({ color: 0x0a4a8f, metalness: 0.5, roughness: 0.4 })
     );
     const shaftMat = trackMat(
-      new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: 0xe8f1f7, metalness: 0.8, roughness: 0.25 })
     );
     const hitboxMat = trackMat(new THREE.MeshBasicMaterial({ visible: false }));
 
@@ -290,9 +296,9 @@ export function FactoryDigitalTwin3D({
 
         const statorMat = trackMat(
           new THREE.MeshStandardMaterial({
-            color: 0x334155,
-            metalness: 0.68,
-            roughness: 0.32,
+            color: 0x2f7fc1,
+            metalness: 0.5,
+            roughness: 0.35,
             emissive: 0x000000,
           })
         );
@@ -376,7 +382,7 @@ export function FactoryDigitalTwin3D({
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-99, -99);
-    let hoveredNodeId: string | null = null;
+    let hoveredId: string | null = null;
     let pointerDownPos: { x: number; y: number } | null = null;
 
     function updatePointer(evt: PointerEvent) {
@@ -390,14 +396,14 @@ export function FactoryDigitalTwin3D({
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(hitboxes, false);
       const hitNode = hits[0]?.object.userData.nodeId as string | undefined;
-      hoveredNodeId = hitNode ?? null;
-      renderer.domElement.style.cursor = hoveredNodeId ? "pointer" : "grab";
-      if (hoveredNodeId) {
-        const snap = motorsRef.current.find((m) => m.node_id === hoveredNodeId) ?? null;
-        setHoveredMotor(snap);
-      } else {
-        setHoveredMotor(null);
-      }
+      hoveredId = hitNode ?? null;
+      renderer.domElement.style.cursor = hoveredId ? "pointer" : "grab";
+      setHoveredNodeId(hoveredId);
+    };
+
+    const handlePointerLeave = () => {
+      hoveredId = null;
+      setHoveredNodeId(null);
     };
 
     const handlePointerDown = (evt: PointerEvent) => {
@@ -425,6 +431,7 @@ export function FactoryDigitalTwin3D({
     renderer.domElement.addEventListener("pointermove", handlePointerMove);
     renderer.domElement.addEventListener("pointerdown", handlePointerDown);
     renderer.domElement.addEventListener("pointerup", handlePointerUp);
+    renderer.domElement.addEventListener("pointerleave", handlePointerLeave);
 
     const resizeObserver = new ResizeObserver(() => {
       if (!container) return;
@@ -482,7 +489,7 @@ export function FactoryDigitalTwin3D({
           status === "healthy" || !animateMotion
             ? 0.85
             : 0.7 + 0.9 * (0.5 + 0.5 * Math.sin(elapsed * 6.5));
-        rig.beaconMat.emissiveIntensity = hoveredNodeId === rig.nodeId ? 1.8 : pulse;
+        rig.beaconMat.emissiveIntensity = hoveredId === rig.nodeId ? 1.8 : pulse;
 
         const heatRatio = Math.max(0, Math.min(1, (temp - 58) / 30));
         rig.statorMat.emissive.setRGB(heatRatio * 0.65, heatRatio * 0.14, 0);
@@ -508,6 +515,7 @@ export function FactoryDigitalTwin3D({
       renderer.domElement.removeEventListener("pointermove", handlePointerMove);
       renderer.domElement.removeEventListener("pointerdown", handlePointerDown);
       renderer.domElement.removeEventListener("pointerup", handlePointerUp);
+      renderer.domElement.removeEventListener("pointerleave", handlePointerLeave);
       controls.dispose();
       for (const geo of geometries) geo.dispose();
       for (const mat of materials) mat.dispose();
@@ -525,10 +533,10 @@ export function FactoryDigitalTwin3D({
       <PanelHeader>
         <div className="flex items-center gap-2">
           <Box className="h-4 w-4 text-[#06B6D4]" aria-hidden="true" />
-          <h2 className="font-display text-xs font-semibold tracking-wide text-[#F8FAFC] sm:text-sm">
+          <h2 className="font-display text-xs font-semibold tracking-wide text-[#0A3566] sm:text-sm">
             3D Plant Floor Digital Twin
           </h2>
-          <span className="hidden text-xs text-[#94A3B8] sm:inline">
+          <span className="hidden text-xs text-[#4A6E92] sm:inline">
             Drag to orbit · Scroll to zoom · Click motor to inspect
           </span>
         </div>
@@ -553,10 +561,10 @@ export function FactoryDigitalTwin3D({
           {webglUnavailable ? (
             <div className="flex h-full flex-col items-center justify-center p-6 text-center">
               <Eye className="mb-2 h-7 w-7 text-[#06B6D4]" aria-hidden="true" />
-              <p className="text-xs font-medium text-[#F8FAFC]">
+              <p className="text-xs font-medium text-[#0A3566]">
                 3D WebGL context unavailable on this browser
               </p>
-              <p className="mt-1 text-[11px] text-[#94A3B8]">
+              <p className="mt-1 text-[11px] text-[#4A6E92]">
                 Use the live 12-motor grid below to inspect every line and motor.
               </p>
             </div>
@@ -565,9 +573,9 @@ export function FactoryDigitalTwin3D({
           )}
 
           {hoveredMotor && (
-            <div className="pointer-events-none absolute top-3 left-3 rounded border border-[#263142] bg-[#07090D]/92 px-3 py-2 backdrop-blur-sm">
+            <div className="pointer-events-none absolute top-3 left-3 rounded border border-[#BBDDEA] bg-white/92 px-3 py-2 backdrop-blur-sm">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-semibold text-[#F8FAFC]">
+                <span className="font-mono text-xs font-semibold text-[#0A3566]">
                   {hoveredMotor.node_id}
                 </span>
                 <StatusBadge
@@ -582,7 +590,7 @@ export function FactoryDigitalTwin3D({
                   {hoveredMotor.health_score.toFixed(0)}
                 </StatusBadge>
               </div>
-              <div className="mt-1.5 grid grid-cols-3 gap-3 font-mono text-[11px] text-[#CBD5E1] tabular-nums">
+              <div className="mt-1.5 grid grid-cols-3 gap-3 font-mono text-[11px] text-[#1F4E82] tabular-nums">
                 <span>{hoveredMotor.rpm?.toFixed(0) ?? "-"} RPM</span>
                 <span>{hoveredMotor.temperature_c?.toFixed(1) ?? "-"}°C</span>
                 <span>{hoveredMotor.vibration_rms?.toFixed(2) ?? "-"} mm/s</span>
@@ -590,7 +598,7 @@ export function FactoryDigitalTwin3D({
             </div>
           )}
 
-          <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-3 rounded border border-[#263142] bg-[#07090D]/88 px-2.5 py-1 text-[11px] text-[#CBD5E1]">
+          <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-3 rounded border border-[#BBDDEA] bg-white/90 px-2.5 py-1 text-[11px] text-[#1F4E82]">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
               Nominal

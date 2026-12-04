@@ -12,7 +12,7 @@ export function PanelHeader({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 rounded-t-md border-b border-[#263142] bg-[#121822] px-4 py-3",
+        "flex items-center justify-between gap-2 rounded-t-md border-b border-[#BBDDEA] bg-gradient-to-r from-[#DDF1F8] to-[#EAF8FC] px-4 py-3",
         className
       )}
       {...props}
@@ -27,11 +27,11 @@ export function PanelBody({ className, ...props }: HTMLAttributes<HTMLDivElement
 export type BadgeTone = "neutral" | "accent" | "healthy" | "warning" | "critical";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "border-[#263142] bg-[#161D28] text-[#CBD5E1]",
-  accent: "border-[#06B6D4]/45 bg-[#06B6D4]/12 text-[#22D3EE]",
-  healthy: "border-[#10B981]/40 bg-[#10B981]/12 text-[#34D399]",
-  warning: "border-[#F59E0B]/45 bg-[#F59E0B]/14 text-[#FBBF24]",
-  critical: "border-[#EF4444]/50 bg-[#EF4444]/16 text-[#FCA5A5]",
+  neutral: "border-[#BBDDEA] bg-white text-[#1F4E82]",
+  accent: "border-[#06B6D4]/60 bg-[#06B6D4]/12 text-[#0E7490]",
+  healthy: "border-[#10B981]/40 bg-[#10B981]/12 text-[#047857]",
+  warning: "border-[#F59E0B]/45 bg-[#F59E0B]/14 text-[#B45309]",
+  critical: "border-[#EF4444]/50 bg-[#EF4444]/16 text-[#B91C1C]",
 };
 
 export function StatusBadge({
@@ -42,7 +42,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+        "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]",
         TONE_CLASSES[tone],
         className
       )}
@@ -55,13 +55,13 @@ export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "btn-3d border border-[#06B6D4]/60 bg-[#06B6D4] text-[#07090D] font-semibold hover:bg-[#22D3EE]",
+    "btn-3d border border-[#0891B2] bg-[#06B6D4] text-[#06284F] font-semibold hover:bg-[#22D3EE]",
   secondary:
-    "btn-3d border border-[#334155] bg-[#161D28] text-[#F8FAFC] hover:border-[#475569] hover:bg-[#1E293B]",
+    "btn-3d border border-[#9CCBDD] bg-white text-[#0A3566] hover:border-[#06B6D4] hover:bg-[#E6F7FC]",
   danger:
-    "btn-3d border border-[#EF4444]/60 bg-[#EF4444]/20 text-[#FECACA] hover:bg-[#EF4444]/30",
+    "btn-3d border border-[#EF4444]/60 bg-[#FEE2E2] text-[#991B1B] hover:bg-[#FECACA]",
   ghost:
-    "border border-transparent bg-transparent text-[#CBD5E1] hover:bg-[#161D28] hover:text-[#F8FAFC]",
+    "border border-transparent bg-transparent text-[#1F4E82] hover:bg-[#E6F7FC] hover:text-[#0A3566]",
 };
 
 export function Button({
@@ -88,7 +88,7 @@ export function SelectControl({
   return (
     <select
       className={cn(
-        "well-3d min-h-9 w-full rounded px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none",
+        "well-3d min-h-9 w-full rounded px-2.5 py-1.5 text-xs text-[#0A3566] focus:border-[#06B6D4] focus:outline-none",
         className
       )}
       {...props}
@@ -99,7 +99,7 @@ export function SelectControl({
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
-      className={cn("animate-pulse rounded bg-[#161D28]", className)}
+      className={cn("animate-pulse rounded bg-[#D3EBF4]", className)}
       aria-hidden="true"
     />
   );

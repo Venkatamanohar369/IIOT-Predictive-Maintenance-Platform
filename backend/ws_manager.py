@@ -61,13 +61,15 @@ class WebSocketManager:
             return
 
         payload_text = json.dumps(event.model_dump(mode="json"), separators=(",", ":"))
-        dead: list[_WsClient] = []
-
-        for client in targets:
+        async def _send(client: _WsClient) -> _WsClient | None:
             try:
                 await asyncio.wait_for(client.websocket.send_text(payload_text), timeout=1.0)
+                return None
             except Exception:
-                dead.append(client)
+                return client
+
+        results = await asyncio.gather(*(_send(c) for c in targets))
+        dead = [c for c in results if c is not None]
 
         if dead:
             async with self._lock:

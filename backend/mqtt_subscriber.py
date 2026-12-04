@@ -33,7 +33,7 @@ class MqttTelemetrySubscriber:
         topic: str,
         qos: int,
         loop: asyncio.AbstractEventLoop,
-        on_telemetry: Callable[[TelemetryIn], Awaitable[None]],
+        on_telemetry: Callable[[TelemetryIn], Awaitable[object]],
         client_id: str = "iiot-backend-ingestor",
     ) -> None:
         self._host = host
@@ -98,16 +98,28 @@ class MqttTelemetrySubscriber:
             return
 
         if not self._loop.is_closed():
-            asyncio.run_coroutine_threadsafe(self._on_telemetry(telemetry), self._loop)
+            future = asyncio.run_coroutine_threadsafe(self._on_telemetry(telemetry), self._loop)
+            future.add_done_callback(self._log_ingest_failure)
+
+    @staticmethod
+    def _log_ingest_failure(future: "asyncio.Future[object]") -> None:
+        # Without this, exceptions raised inside ingestion vanish silently.
+        if future.cancelled():
+            return
+        exc = future.exception()
+        if exc is not None:
+            logger.error("MQTT telemetry ingestion failed: %r", exc)
 
     def start(self) -> None:
         self._client.connect_async(self._host, self._port, keepalive=30)
         self._client.loop_start()
 
     def stop(self) -> None:
-        self._client.loop_stop()
+        # Send DISCONNECT *before* stopping the network thread, otherwise the
+        # packet is never flushed and the broker logs an ungraceful disconnect.
         try:
             self._client.disconnect()
         except Exception:
             pass
+        self._client.loop_stop()
         self._connected.clear()

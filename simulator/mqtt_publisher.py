@@ -96,11 +96,12 @@ class MqttTelemetryPublisher:
 
     def stop(self) -> None:
         """Cleanly disconnect and stop the paho-mqtt background thread."""
-        self._client.loop_stop()
+        # Disconnect first so the DISCONNECT packet is flushed by the loop thread.
         try:
             self._client.disconnect()
         except Exception:
             pass
+        self._client.loop_stop()
         self._connected.clear()
 
     def publish(self, topic: str, payload: TelemetryPayload) -> None:
@@ -149,7 +150,13 @@ class HttpBridgePublisher:
                 if item is None:
                     break
                 try:
-                    client.post("/api/telemetry/ingest", json=item)
+                    resp = client.post("/api/telemetry/ingest", json=item)
+                    if resp.status_code >= 400:
+                        logger.warning(
+                            "HTTP bridge ingest rejected (%s): %s",
+                            resp.status_code,
+                            resp.text[:200],
+                        )
                 except Exception as exc:
                     logger.debug("HTTP bridge ingest failed: %s", exc)
 
@@ -166,11 +173,18 @@ class HttpBridgePublisher:
     def publish(self, topic: str, payload: TelemetryPayload) -> None:
         if not self._active:
             return
+        import queue
+
+        frame = payload.to_mqtt_dict()
         try:
-            self._queue.put_nowait(payload.to_mqtt_dict())
-        except Exception:
-            # Drop oldest/overflow frame rather than stalling simulation ticks.
-            pass
+            self._queue.put_nowait(frame)
+        except queue.Full:
+            # Drop the OLDEST frame (as documented) so the dashboard always sees fresh data.
+            try:
+                self._queue.get_nowait()
+                self._queue.put_nowait(frame)
+            except Exception:
+                pass
 
 
 class ConsoleDryRunPublisher:

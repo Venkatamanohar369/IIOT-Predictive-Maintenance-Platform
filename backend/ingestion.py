@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 from backend.influx_store import TelemetryTimeSeriesStore
 from backend.ml.alert_engine import AntiFlappingAlertEngine
@@ -51,10 +54,24 @@ class IngestionService:
         self.detector = detector
         self.alert_engine = alert_engine
         self._motors: dict[str, MotorStateSnapshot] = _default_factory_snapshots()
+        self._motors_lock = threading.Lock()
         self.ingested_count: int = 0
+        # FFT + Isolation Forest + SQLite/Influx writes are blocking. A *single* worker
+        # keeps them off the asyncio loop (so WebSockets/REST stay responsive) while
+        # preserving frame order and avoiding races on per-motor sliding windows.
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ingest")
+
+    def close(self) -> None:
+        self._executor.shutdown(wait=True, cancel_futures=True)
 
     async def ingest(self, payload: TelemetryIn) -> LiveStreamEvent:
         """Run sliding-window FFT + Isolation Forest scoring, persist, and stream."""
+        loop = asyncio.get_running_loop()
+        event = await loop.run_in_executor(self._executor, self._process, payload)
+        await self.ws_manager.broadcast(event)
+        return event
+
+    def _process(self, payload: TelemetryIn) -> LiveStreamEvent:
         detection = self.detector.score_frame(payload)
         active_alert_id, new_alert = self.alert_engine.process(
             line_id=payload.line_id,
@@ -64,7 +81,7 @@ class IngestionService:
 
         self.ts_store.write_point(payload, health_score=detection.health_score)
 
-        self._motors[payload.node_id] = MotorStateSnapshot(
+        snapshot = MotorStateSnapshot(
             line_id=payload.line_id,
             motor_id=payload.motor_id,
             node_id=payload.node_id,
@@ -83,7 +100,9 @@ class IngestionService:
             spectrum_hz=detection.features.spectrum_hz,
             spectrum_mag=detection.features.spectrum_mag,
         )
-        self.ingested_count += 1
+        with self._motors_lock:
+            self._motors[payload.node_id] = snapshot
+            self.ingested_count += 1
 
         event = LiveStreamEvent(
             event="telemetry",
@@ -95,11 +114,12 @@ class IngestionService:
             spectrum_mag=detection.features.spectrum_mag,
             new_alert=new_alert,
         )
-        await self.ws_manager.broadcast(event)
         return event
 
     def list_motors(self) -> list[MotorStateSnapshot]:
-        return [self._motors[key] for key in sorted(self._motors)]
+        with self._motors_lock:
+            return [self._motors[key] for key in sorted(self._motors)]
 
     def get_motor(self, line_id: str, motor_id: str) -> MotorStateSnapshot | None:
-        return self._motors.get(f"{line_id}/{motor_id}")
+        with self._motors_lock:
+            return self._motors.get(f"{line_id}/{motor_id}")

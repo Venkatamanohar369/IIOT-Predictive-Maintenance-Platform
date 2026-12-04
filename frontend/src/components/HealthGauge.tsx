@@ -11,6 +11,13 @@ const STATUS_COLORS: Record<MotorHealthStatus, string> = {
   critical: "#EF4444",
 };
 
+// Darker text tones keep the status label readable on a white card.
+const STATUS_TEXT_COLORS: Record<MotorHealthStatus, string> = {
+  healthy: "#047857",
+  warning: "#B45309",
+  critical: "#B91C1C",
+};
+
 const STATUS_LABELS: Record<MotorHealthStatus, string> = {
   healthy: "Nominal",
   warning: "Warning",
@@ -36,13 +43,13 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
       >
         <defs>
           <filter id="gauge-bevel" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="1" stdDeviation="1.2" floodColor="#000000" floodOpacity="0.8" />
+            <feDropShadow dx="0" dy="1" stdDeviation="1.2" floodColor="#0A4A8F" floodOpacity="0.28" />
           </filter>
         </defs>
         <path
           d="M 14 74 A 56 56 0 0 1 126 74"
           fill="none"
-          stroke="#151B24"
+          stroke="#D3EBF4"
           strokeWidth={strokeWidth + 2}
           strokeLinecap="round"
         />
@@ -60,7 +67,7 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
           x="70"
           y="58"
           textAnchor="middle"
-          fill="#F8FAFC"
+          fill="#0A3566"
           className="font-mono text-[24px] font-bold tabular-nums"
         >
           {clamped.toFixed(1)}
@@ -69,15 +76,15 @@ export function HealthGauge({ score, status }: HealthGaugeProps) {
           x="70"
           y="74"
           textAnchor="middle"
-          fill={strokeColor}
+          fill={STATUS_TEXT_COLORS[status]}
           className="text-[11px] font-semibold"
         >
           {STATUS_LABELS[status]}
         </text>
       </svg>
-      <div className="mt-1 flex w-40 justify-between font-mono text-[10px] text-[#94A3B8] tabular-nums">
+      <div className="mt-1 flex w-40 justify-between font-mono text-[10px] text-[#4A6E92] tabular-nums">
         <span>0</span>
-        <span>Warn 70</span>
+        <span>Warn 70 · Crit 40</span>
         <span>100</span>
       </div>
     </div>
