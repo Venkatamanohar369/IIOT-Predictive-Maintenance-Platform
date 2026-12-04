@@ -8,43 +8,7 @@ Real-time Industrial IoT (IIoT) predictive maintenance platform featuring a **3D
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Edge["Simulated Factory Edge (Python 3.11+ / NumPy)"]
-        S1["Line 1: Packaging (4 Motors)"]
-        S2["Line 2: Assembly (4 Motors)"]
-        S3["Line 3: Palletizer (4 Motors)"]
-        CTRL["Fault Control API (:8100)"]
-    end
-
-    MQ["Eclipse Mosquitto MQTT Broker (:1883)<br/>Topic: factory/{line}/{motor}/telemetry"]
-
-    subgraph Backend["FastAPI Backend (:8000)"]
-        SUB["MQTT Subscriber (paho-mqtt v2)"]
-        FFT["Sliding-Window FFT + RMS + Kurtosis"]
-        ML["Isolation Forest Scorer (0-100)"]
-        AF["Anti-Flapping Alert Engine (N=4)"]
-        WS["WebSocket Hub (/ws/telemetry)"]
-        REST["REST API (/api/*)"]
-    end
-
-    INFLUX[("InfluxDB 2.x<br/>Time-Series History")]
-    SQLITE[("SQLite<br/>Alerts & Local Fallback")]
-    UI["React + TypeScript + Tailwind + Recharts (:5173)"]
-
-    S1 & S2 & S3 -->|"500ms JSON bursts (QoS 0)"| MQ
-    MQ --> SUB
-    SUB --> FFT --> ML --> AF
-    ML --> INFLUX
-    AF --> SQLITE
-    ML --> WS
-    INFLUX --> REST
-    SQLITE --> REST
-    WS -->|"Live 500ms stream"| UI
-    REST -->|"History, Spectrum & Alerts"| UI
-    UI -->|"Demo Fault Injection"| REST
-    REST -->|"HTTP Control Proxy"| CTRL
-```
+![PlantPulse IIoT Architecture Diagram](docs/architecture.png)
 
 ---
 
