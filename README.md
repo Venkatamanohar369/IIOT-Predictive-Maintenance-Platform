@@ -12,33 +12,66 @@ Real-time Industrial IoT (IIoT) predictive maintenance platform featuring a **3D
 
 ---
 
-## Quick Start (< 3 Commands)
+## Get & Run
 
-### Option A: Full Stack with Docker Compose (Recommended)
+Start with one cross-platform Python entrypoint (`plantpulse.py`, standard-library only) or its tiny OS wrappers (`plantpulse.bat` on Windows, `plantpulse.sh` on Linux/macOS).
+
+### Method 1: Git / GitHub CLI
 
 ```bash
-git clone https://github.com/<your-username>/IIOT-Predictive-Maintenance-Platform.git
+# Using Git
+git clone https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform.git
 cd IIOT-Predictive-Maintenance-Platform
-cp .env.example .env && docker compose up --build -d
+
+# Or using GitHub CLI
+gh repo clone Venkatamanohar369/IIOT-Predictive-Maintenance-Platform
+cd IIOT-Predictive-Maintenance-Platform
 ```
 
-Optional: backfill 10 minutes of historical telemetry & sample alerts right away:
+### Method 2: GitHub ZIP Download
+
+1. On GitHub, click **`<> Code` → `Download ZIP`** and extract the folder.
+2. Launch the interactive quick-start menu (no arguments needed):
+   - **Windows**: Double-click **`plantpulse.bat`**, or run `.\plantpulse.bat` / `python plantpulse.py` in a terminal.
+   - **Linux / macOS**: Run `./plantpulse.sh`. If ZIP extraction drops executable bits, run **`bash plantpulse.sh`** or **`python3 plantpulse.py`** (or run `chmod +x plantpulse.sh` first).
+
+### Run Immediately (Docker or Local Dev)
+
+**Option A: Full Stack with Docker Compose (Recommended)**
 
 ```bash
-docker compose exec backend python -m backend.scripts.seed_data --minutes 10
+python plantpulse.py up --seed --open
 ```
 
-Open **http://localhost:5173/** for the live dashboard (FastAPI Swagger docs at **http://localhost:8000/docs**).
+This creates `.env` from `.env.example`, builds and starts Mosquitto, InfluxDB 2.x, FastAPI backend, 12-motor simulator, and Nginx frontend, seeds 10 minutes of historical telemetry, and opens **http://localhost:5173/** in your browser (Swagger API docs at **http://localhost:8000/docs**).
 
-### Option B: Local Dev Without Docker (Python + Node)
-
-Run in three terminals from the repository root (`http://localhost:5173/`):
+**Option B: Local Dev Without Docker (Python + Node.js 20+)**
 
 ```bash
-python -m backend
-python -m simulator run --backend-url http://127.0.0.1:8000
-cd frontend && npm install && npm run dev
+python plantpulse.py setup       # creates .env + installs Python & frontend dependencies
+python plantpulse.py dev --open  # runs backend, 12-motor simulator & Vite UI in one terminal
 ```
+
+<details>
+<summary>CLI Command Reference (<code>python plantpulse.py &lt;command&gt;</code>)</summary>
+
+| Command | Purpose |
+|---|---|
+| *(no arguments)* | Launch the interactive quick-start menu |
+| `setup` | Initialize `.env` and install Python & frontend dependencies |
+| `config` | View or update `.env` settings (`--show`, `--init`, `--set KEY=VALUE`, `--reset`) |
+| `up` / `start` | Build and start the 5-service Docker Compose stack (`--seed`, `--open`, `--no-build`) |
+| `down` / `stop` | Stop the Docker Compose stack (`--volumes` to reset data) |
+| `dev` | Run backend + simulator + Vite frontend together locally without Docker |
+| `build` | Build Docker images and/or production frontend bundle (`--target auto\|all\|docker\|frontend`) |
+| `open` | Detect the running dashboard/API (`:5173` / `:8000` / `:8100`) and open it in your browser |
+| `doctor` | Check Python, Node, Docker, `.env`, dependencies, and live service ports |
+| `test` | Run `pytest` and the frontend TypeScript + Vite build check |
+| `seed` | Backfill historical telemetry & sample alerts (`--minutes 10`) |
+| `evaluate` | Run the 100-trial randomized fault-detection benchmark |
+| `status` | Show live endpoint health and Docker container status |
+
+</details>
 
 ---
 
@@ -100,22 +133,30 @@ Evaluated with `python -m backend.scripts.evaluate_detector --trials 100` (resul
 
 ---
 
-## Project Structure
+## Project Layout
 
 ```text
+├── plantpulse.py       # Cross-platform stdlib CLI & interactive quick-start launcher
+├── plantpulse.bat      # Windows one-line launcher wrapper (double-clickable)
+├── plantpulse.sh       # Linux/macOS one-line launcher wrapper
+├── scripts/            # Launcher helpers (environment doctor, stack orchestration) & CLI tests
 ├── simulator/          # 12-node async factory simulator, signal physics, MQTT publisher, CLI & :8100 API
-├── backend/            # FastAPI ingestion, InfluxDB/SQLite stores, FFT + Isolation Forest ML, WebSocket, scripts
-├── frontend/           # React + Vite + strict TypeScript + Tailwind + Recharts dark-industrial UI
+├── backend/            # FastAPI ingestion, InfluxDB/SQLite stores, FFT + Isolation Forest ML, WebSocket
+├── frontend/           # React + Vite + strict TypeScript + Tailwind + Recharts light-theme UI & 3D twin
 ├── mosquitto/          # Eclipse Mosquitto broker configuration
-├── docs/               # Evaluation metrics JSON & verified dashboard screenshots
+├── docs/               # Evaluation metrics JSON, API guide & verified dashboard screenshots
 ├── docker-compose.yml  # Full 5-service stack (mosquitto, influxdb, backend, simulator, frontend)
-└── .env.example        # Environment configuration template
+├── .env.example        # Environment configuration template
+├── pytest.ini          # Pytest discovery configuration
+├── CHANGES.md          # Changelog of fixes and improvements
+└── README.md           # Project overview & onboarding guide
 ```
 
 ## Running Tests & Benchmarks
 
 ```bash
-python -m pytest -v
-python -m backend.scripts.evaluate_detector --trials 100
-cd frontend && npm run build
+python plantpulse.py test        # runs pytest + frontend TypeScript & Vite build
+python plantpulse.py evaluate    # runs 100 randomized fault trials -> docs/evaluation_results.json
 ```
+
+Direct component commands also remain supported (`python -m pytest`, `python -m backend.scripts.evaluate_detector --trials 100`, `cd frontend && npm run build`).

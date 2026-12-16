@@ -127,7 +127,7 @@ def create_app(settings: BackendSettings | None = None) -> FastAPI:
             "health_url": "/api/health",
             "motors_url": "/api/motors",
             "ws_url": "/ws/telemetry",
-            "dashboard": "Served by the frontend container on :5173 (or `npm run dev`).",
+            "dashboard": "Served on :5173 (run `python plantpulse.py open` or `npm run dev`).",
         }
 
     @app.get("/api/health")
