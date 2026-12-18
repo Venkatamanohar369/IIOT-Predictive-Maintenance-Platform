@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or reference this academic industrial IIoT predictive maintenance project, please cite it using the metadata below."
+title: "PlantPulse IIoT: Real-Time Predictive Maintenance Platform with 3D Digital Twin and Spectral Anomaly Detection"
+type: software
+authors:
+  - alias: "Venkatamanohar369"
+repository-code: "https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform"
+license: MIT
+keywords:
+  - industrial-iot
+  - predictive-maintenance
+  - digital-twin
+  - mqtt
+  - isolation-forest
+  - fft-spectral-analysis
+  - fastapi
+  - react
+  - threejs
+version: "0.1.0"
+date-released: "2026-12-18"
