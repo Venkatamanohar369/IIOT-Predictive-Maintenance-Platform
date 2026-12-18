@@ -1,8 +1,25 @@
 # PlantPulse IIoT — Predictive Maintenance Platform
 
-Real-time Industrial IoT (IIoT) predictive maintenance platform featuring a **3D Three.js Plant Floor Digital Twin**, a 12-motor factory simulator (3 conveyor lines × 4 motors) streaming multi-sensor telemetry every 500 ms over MQTT, sliding-window FFT + Isolation Forest anomaly detection, and a cyan / white / blue light-theme React dashboard.
+[![CI Verification](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20Three.js-06B6D4.svg)](frontend/package.json)
+
+> **Academic Industrial Mini-Project** demonstrating end-to-end **Industrial IoT (IIoT) condition monitoring and predictive maintenance** for rotating machinery. Built with a **3D Three.js Plant Floor Digital Twin**, a 12-motor factory simulator (3 conveyor lines × 4 motors) streaming multi-sensor telemetry every 500 ms over MQTT, sliding-window Hann-FFT + `IsolationForest` anomaly detection, and a cyan / white / blue light-theme React dashboard.
 
 > **GitHub Pages Live Portfolio Demo**: The static `gh-pages` branch serves a built-in browser-side 12-motor physics + radix-2 FFT simulation engine (`VITE_STATIC_DEMO=true`) so visitors can orbit the 3D factory floor, inject faults, inspect live 2× harmonic FFT spikes, and acknowledge alerts directly on GitHub Pages with no backend required. When connected to the FastAPI backend (`docker compose up`), the dashboard streams real MQTT/InfluxDB/Isolation Forest telemetry over WebSockets.
+
+---
+
+## Academic Documentation Suite
+
+| Document | Contents |
+|---|---|
+| [Project Report](docs/PROJECT_REPORT.md) | Abstract, problem statement, objectives, methodology, experimental results, limitations, and references |
+| [Architecture & Design](docs/ARCHITECTURE_AND_DESIGN.md) | End-to-end Mermaid data-flow/sequence diagrams, 12-motor topology, 14-feature table, and SQLite ER schema |
+| [Lab Demo & Viva Guide](docs/VIVA_AND_DEMO_GUIDE.md) | Step-by-step demonstration protocol, fault-injection experiment matrix, CSV export, and viva Q&A |
+| [API & Interview Guide](docs/interview-and-api-guide.md) | MQTT payload contract, REST/WebSocket endpoints, and engineering trade-off notes |
+| [Citation Metadata](CITATION.cff) | Standard `CITATION.cff` bibliographic entry for academic referencing |
 
 ---
 
@@ -69,6 +86,7 @@ python plantpulse.py dev --open  # runs backend, 12-motor simulator & Vite UI in
 | `test` | Run `pytest` and the frontend TypeScript + Vite build check |
 | `seed` | Backfill historical telemetry & sample alerts (`--minutes 10`) |
 | `evaluate` | Run the 100-trial randomized fault-detection benchmark |
+| `export-csv` | Export deterministic healthy-to-fault telemetry CSV for Excel/MATLAB/Jupyter plots |
 | `status` | Show live endpoint health and Docker container status |
 
 </details>
@@ -144,10 +162,13 @@ Evaluated with `python -m backend.scripts.evaluate_detector --trials 100` (resul
 ├── backend/            # FastAPI ingestion, InfluxDB/SQLite stores, FFT + Isolation Forest ML, WebSocket
 ├── frontend/           # React + Vite + strict TypeScript + Tailwind + Recharts light-theme UI & 3D twin
 ├── mosquitto/          # Eclipse Mosquitto broker configuration
-├── docs/               # Evaluation metrics JSON, API guide & verified dashboard screenshots
+├── docs/               # Academic report, design diagrams, viva guide, evaluation JSON & screenshots
 ├── docker-compose.yml  # Full 5-service stack (mosquitto, influxdb, backend, simulator, frontend)
 ├── .env.example        # Environment configuration template
 ├── pytest.ini          # Pytest discovery configuration
+├── LICENSE             # MIT License
+├── CITATION.cff        # Academic citation metadata
+├── CONTRIBUTING.md     # Student/contributor workflow and verification checklist
 ├── CHANGES.md          # Changelog of fixes and improvements
 └── README.md           # Project overview & onboarding guide
 ```
