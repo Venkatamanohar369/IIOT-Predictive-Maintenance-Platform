@@ -229,6 +229,19 @@ class TestInteractiveMenuAndOrchestration(unittest.TestCase):
         self.assertEqual(calls[0], [sys.executable, "-m", "pytest"])
         self.assertEqual(calls[1], ["npm", "run", "build"])
 
+    def test_export_csv_dispatches_backend_script(self) -> None:
+        with patch("scripts.stack._run_step", return_value=0) as mock_step:
+            rc = plantpulse.main(
+                ["export-csv", "--node", "line-2/motor-1", "--fault", "bearing_wear", "--output", "out.csv"],
+                repo_root=REPO_ROOT,
+            )
+        self.assertEqual(rc, 0)
+        cmd = mock_step.call_args.args[0]
+        self.assertIn("backend.scripts.export_sample_csv", cmd)
+        self.assertIn("line-2/motor-1", cmd)
+        self.assertIn("bearing_wear", cmd)
+        self.assertIn("out.csv", cmd)
+
 
 if __name__ == "__main__":
     unittest.main()
