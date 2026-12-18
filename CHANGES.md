@@ -26,3 +26,9 @@
 
 ## Theme
 Cyan / white / blue light theme (tokens in `frontend/src/index.css`). Status colors stay green/amber/red.
+
+## Onboarding & Academic Mini-Project Additions
+- **Unified Launcher (`plantpulse.py`, `plantpulse.bat`, `plantpulse.sh`, `scripts/`)**: Stdlib-only cross-platform CLI with interactive quick-start menu, `setup`, `config`, `build`, `up`/`down`, single-terminal `dev`, `open`, `doctor`, `test`, `seed`, `evaluate`, `export-csv`, and `status`.
+- **Academic Documentation Suite**: Added [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md), [docs/ARCHITECTURE_AND_DESIGN.md](docs/ARCHITECTURE_AND_DESIGN.md), [docs/VIVA_AND_DEMO_GUIDE.md](docs/VIVA_AND_DEMO_GUIDE.md), [CITATION.cff](CITATION.cff), [CONTRIBUTING.md](CONTRIBUTING.md), and MIT [LICENSE](LICENSE).
+- **Lab Analysis CSV Exporter (`backend/scripts/export_sample_csv.py`)**: Deterministic healthy-to-fault telemetry & health-score CSV export with unit tests (`backend/tests/test_export_csv.py`).
+- **GitHub Automation**: Added CI workflow (`.github/workflows/ci.yml`), issue templates, and PR checklist.
