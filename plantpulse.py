@@ -27,6 +27,7 @@ from scripts.stack import (
     cmd_doctor,
     cmd_down,
     cmd_evaluate,
+    cmd_export_csv,
     cmd_open,
     cmd_seed,
     cmd_setup,
@@ -122,6 +123,20 @@ def build_parser() -> argparse.ArgumentParser:
     eval_p.add_argument("--seed", type=int, default=2026, help="Random seed")
     eval_p.add_argument("--output", default="docs/evaluation_results.json", help="Output JSON report path")
 
+    exp_p = sub.add_parser("export-csv", help="Export deterministic healthy-to-fault telemetry CSV for lab plots")
+    exp_p.add_argument("--node", default="line-1/motor-2", help="Motor node (e.g. line-1/motor-2)")
+    exp_p.add_argument(
+        "--fault",
+        default="misalignment",
+        choices=("healthy", "bearing_wear", "overheating", "misalignment", "sudden_failure"),
+        help="Fault mode to inject after warmup",
+    )
+    exp_p.add_argument("--severity", type=float, default=0.85, help="Fault severity (0.0-1.0)")
+    exp_p.add_argument("--warmup-ticks", type=int, default=10, help="Healthy warmup ticks")
+    exp_p.add_argument("--fault-ticks", type=int, default=30, help="Fault progression ticks")
+    exp_p.add_argument("--seed", type=int, default=2026, help="Random seed")
+    exp_p.add_argument("--output", default="docs/sample_telemetry.csv", help="Output CSV path")
+
     sub.add_parser("status", help="Show live endpoint status and Docker containers")
 
     return parser
@@ -171,6 +186,17 @@ def dispatch(args: argparse.Namespace, repo_root: Path = REPO_ROOT) -> int:
         return cmd_seed(repo_root, minutes=args.minutes, step_seconds=args.step_seconds)
     if cmd == "evaluate":
         return cmd_evaluate(repo_root, trials=args.trials, seed=args.seed, output=args.output)
+    if cmd == "export-csv":
+        return cmd_export_csv(
+            repo_root,
+            node=args.node,
+            fault=args.fault,
+            severity=args.severity,
+            warmup_ticks=args.warmup_ticks,
+            fault_ticks=args.fault_ticks,
+            seed=args.seed,
+            output=args.output,
+        )
     if cmd == "status":
         return cmd_status(repo_root)
     raise ValueError(f"Unhandled command: {cmd}")

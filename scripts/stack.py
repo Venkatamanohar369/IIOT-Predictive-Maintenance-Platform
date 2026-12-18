@@ -592,6 +592,42 @@ def cmd_evaluate(
     )
 
 
+def cmd_export_csv(
+    repo_root: Path = REPO_ROOT,
+    *,
+    node: str = "line-1/motor-2",
+    fault: str = "misalignment",
+    severity: float = 0.85,
+    warmup_ticks: int = 10,
+    fault_ticks: int = 30,
+    seed: int = 2026,
+    output: str = "docs/sample_telemetry.csv",
+) -> int:
+    """Export deterministic healthy-to-fault telemetry and health scores to CSV."""
+    return _run_step(
+        [
+            sys.executable,
+            "-m",
+            "backend.scripts.export_sample_csv",
+            "--node",
+            node,
+            "--fault",
+            fault,
+            "--severity",
+            str(severity),
+            "--warmup-ticks",
+            str(warmup_ticks),
+            "--fault-ticks",
+            str(fault_ticks),
+            "--seed",
+            str(seed),
+            "--output",
+            output,
+        ],
+        cwd=repo_root,
+    )
+
+
 def cmd_status(repo_root: Path = REPO_ROOT) -> int:
     """Display running endpoint status and Docker Compose container state."""
     services = discover_services(repo_root)
