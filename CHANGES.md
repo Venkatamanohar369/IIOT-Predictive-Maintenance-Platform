@@ -33,3 +33,4 @@ Cyan / white / blue light theme (tokens in `frontend/src/index.css`). Status col
 - **Lab Analysis CSV Exporter (`backend/scripts/export_sample_csv.py`)**: Deterministic healthy-to-fault telemetry & health-score CSV export with unit tests (`backend/tests/test_export_csv.py`).
 - **GitHub Automation**: Added CI workflow (`.github/workflows/ci.yml`), issue templates, and PR checklist.
 - **CI Test Isolation**: Fixed `scripts/tests/test_plantpulse_cli.py` to test `plantpulse.py test` and `build` against temporary repositories rather than assuming host `frontend/node_modules` exists.
+- **Discoverability, SEO & Community Standards**: Added [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md), [docs/ROADMAP.md](docs/ROADMAP.md), Open Graph / Twitter / SEO metadata + `robots.txt` / `sitemap.xml` for GitHub Pages (`frontend/`), and upgraded the [README.md](README.md) hero showcase with live demo CTA and industrial use cases.
