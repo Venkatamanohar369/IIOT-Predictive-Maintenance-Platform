@@ -32,3 +32,4 @@ Cyan / white / blue light theme (tokens in `frontend/src/index.css`). Status col
 - **Academic Documentation Suite**: Added [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md), [docs/ARCHITECTURE_AND_DESIGN.md](docs/ARCHITECTURE_AND_DESIGN.md), [docs/VIVA_AND_DEMO_GUIDE.md](docs/VIVA_AND_DEMO_GUIDE.md), [CITATION.cff](CITATION.cff), [CONTRIBUTING.md](CONTRIBUTING.md), and MIT [LICENSE](LICENSE).
 - **Lab Analysis CSV Exporter (`backend/scripts/export_sample_csv.py`)**: Deterministic healthy-to-fault telemetry & health-score CSV export with unit tests (`backend/tests/test_export_csv.py`).
 - **GitHub Automation**: Added CI workflow (`.github/workflows/ci.yml`), issue templates, and PR checklist.
+- **CI Test Isolation**: Fixed `scripts/tests/test_plantpulse_cli.py` to test `plantpulse.py test` and `build` against temporary repositories rather than assuming host `frontend/node_modules` exists.
