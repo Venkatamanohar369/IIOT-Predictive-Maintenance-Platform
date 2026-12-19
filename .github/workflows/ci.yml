@@ -25,7 +25,9 @@ jobs:
 
       - name: Smoke test stdlib launcher before pip install
         run: |
+          bash plantpulse.sh --version
           python3 plantpulse.py --version
+          python3 plantpulse.py config --show
           python3 plantpulse.py doctor --json
 
       - name: Install Python dependencies
@@ -35,6 +37,9 @@ jobs:
 
       - name: Run pytest suite
         run: python3 -m pytest
+
+      - name: Smoke test CLI telemetry CSV export
+        run: python3 plantpulse.py export-csv --warmup-ticks 2 --fault-ticks 4 --output /tmp/ci_sample.csv
 
   frontend-build:
     name: Frontend Type-Check & Vite Build
