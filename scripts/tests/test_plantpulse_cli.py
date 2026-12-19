@@ -232,6 +232,20 @@ class TestInteractiveMenuAndOrchestration(unittest.TestCase):
         self.assertEqual(calls[0], [sys.executable, "-m", "pytest"])
         self.assertEqual(calls[1], ["npm", "run", "build"])
 
+    def test_test_command_when_frontend_deps_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_temp_repo(tmp)
+            with (
+                patch("scripts.stack.find_npm_command", return_value="npm"),
+                patch("scripts.stack._run_step", return_value=0) as mock_step,
+            ):
+                rc_all = plantpulse.main(["test", "--target", "all"], repo_root=root)
+                rc_fe = plantpulse.main(["test", "--target", "frontend"], repo_root=root)
+
+        self.assertEqual(rc_all, 0)
+        self.assertEqual(rc_fe, 1)
+        mock_step.assert_called_once_with([sys.executable, "-m", "pytest"], cwd=root)
+
     def test_export_csv_dispatches_backend_script(self) -> None:
         with patch("scripts.stack._run_step", return_value=0) as mock_step:
             rc = plantpulse.main(
