@@ -219,11 +219,14 @@ class TestInteractiveMenuAndOrchestration(unittest.TestCase):
         self.assertIn("5", cmd)
 
     def test_test_command_dispatches_python_and_frontend(self) -> None:
-        with (
-            patch("scripts.stack.find_npm_command", return_value="npm"),
-            patch("scripts.stack._run_step", return_value=0) as mock_step,
-        ):
-            rc = plantpulse.main(["test", "--target", "all"], repo_root=REPO_ROOT)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_temp_repo(tmp)
+            (root / "frontend" / "node_modules").mkdir(parents=True)
+            with (
+                patch("scripts.stack.find_npm_command", return_value="npm"),
+                patch("scripts.stack._run_step", return_value=0) as mock_step,
+            ):
+                rc = plantpulse.main(["test", "--target", "all"], repo_root=root)
         self.assertEqual(rc, 0)
         calls = [call.args[0] for call in mock_step.call_args_list]
         self.assertEqual(calls[0], [sys.executable, "-m", "pytest"])
