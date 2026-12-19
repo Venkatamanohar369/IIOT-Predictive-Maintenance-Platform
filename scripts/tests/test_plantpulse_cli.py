@@ -246,6 +246,26 @@ class TestInteractiveMenuAndOrchestration(unittest.TestCase):
         self.assertEqual(rc_fe, 1)
         mock_step.assert_called_once_with([sys.executable, "-m", "pytest"], cwd=root)
 
+    def test_build_auto_handles_missing_toolchains_and_frontend_present(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_temp_repo(tmp)
+            with (
+                patch("scripts.stack.find_compose_command", return_value=None),
+                patch("scripts.stack.find_npm_command", return_value=None),
+            ):
+                rc_empty = plantpulse.main(["build", "--target", "auto"], repo_root=root)
+            self.assertEqual(rc_empty, 1)
+
+            (root / "frontend" / "node_modules").mkdir(parents=True)
+            with (
+                patch("scripts.stack.find_compose_command", return_value=None),
+                patch("scripts.stack.find_npm_command", return_value="npm"),
+                patch("scripts.stack._run_step", return_value=0) as mock_step,
+            ):
+                rc_fe = plantpulse.main(["build", "--target", "auto"], repo_root=root)
+            self.assertEqual(rc_fe, 0)
+            mock_step.assert_called_once_with(["npm", "run", "build"], cwd=root / "frontend")
+
     def test_export_csv_dispatches_backend_script(self) -> None:
         with patch("scripts.stack._run_step", return_value=0) as mock_step:
             rc = plantpulse.main(
