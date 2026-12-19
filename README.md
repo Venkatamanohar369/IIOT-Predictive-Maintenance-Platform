@@ -1,17 +1,50 @@
+<div align="center">
+
 # PlantPulse IIoT — Predictive Maintenance Platform
 
+**Real-Time 3D Digital Twin, 512 Hz FFT Vibration Analytics & Unsupervised Isolation Forest Anomaly Detection for Industrial Conveyor Motors**
+
+[![Live 3D Demo](https://img.shields.io/badge/▶_Try_Live_3D_Demo-GitHub_Pages-06B6D4?style=for-the-badge)](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/)
+[![Quick Start](https://img.shields.io/badge/Quick_Start-Get_%26_Run-0A4A8F?style=for-the-badge)](#-get--run)
+[![Project Report](https://img.shields.io/badge/Academic-Project_Report-1E293B?style=for-the-badge)](docs/PROJECT_REPORT.md)
+
 [![CI Verification](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/deploy-pages.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform?style=flat&color=06B6D4)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform?style=flat)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform?style=flat)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/issues)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20Three.js-06B6D4.svg)](frontend/package.json)
+[![React + Three.js](https://img.shields.io/badge/Frontend-React%20%2B%20Three.js-06B6D4.svg)](frontend/package.json)
+[![Docker Compose](https://img.shields.io/badge/Docker-5--Service%20Stack-2496ED.svg)](docker-compose.yml)
 
-> **Academic Industrial Mini-Project** demonstrating end-to-end **Industrial IoT (IIoT) condition monitoring and predictive maintenance** for rotating machinery. Built with a **3D Three.js Plant Floor Digital Twin**, a 12-motor factory simulator (3 conveyor lines × 4 motors) streaming multi-sensor telemetry every 500 ms over MQTT, sliding-window Hann-FFT + `IsolationForest` anomaly detection, and a cyan / white / blue light-theme React dashboard.
+[Live 3D Demo](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/) · [Get & Run](#-get--run) · [Architecture](#-architecture) · [Benchmarks](#-evaluation-results-100-random-faults) · [Academic Report](docs/PROJECT_REPORT.md) · [Roadmap](docs/ROADMAP.md)
 
-> **GitHub Pages Live Portfolio Demo**: The static `gh-pages` branch serves a built-in browser-side 12-motor physics + radix-2 FFT simulation engine (`VITE_STATIC_DEMO=true`) so visitors can orbit the 3D factory floor, inject faults, inspect live 2× harmonic FFT spikes, and acknowledge alerts directly on GitHub Pages with no backend required. When connected to the FastAPI backend (`docker compose up`), the dashboard streams real MQTT/InfluxDB/Isolation Forest telemetry over WebSockets.
+</div>
 
 ---
 
-## Academic Documentation Suite
+## Why PlantPulse IIoT?
+
+**PlantPulse IIoT** is an end-to-end **Industrial Internet of Things (IIoT)** and **Industry 4.0 condition monitoring** platform designed for heavy-duty conveyor motor fleets (iron & steel mills, mineral mining conveyors, automated packaging, and assembly lines). It combines a **3D Three.js Plant Floor Digital Twin**, a 12-motor edge-burst physics simulator (3 conveyor lines × 4 motors @ 500 ms), **Hann-windowed 512 Hz FFT spectral analysis**, unsupervised **`IsolationForest`** anomaly scoring, and an **`N=4` anti-flapping alert engine**.
+
+| Highlight | Measured / Implemented |
+|---|---|
+| **Fault Detection Rate** | **100.0%** (`100 / 100` randomized trials across 4 fault modes) |
+| **False Positive Rate** | **0.0%** (`0` false alerts across `1,440` healthy windows) |
+| **Mean Alert Latency** | **3.37 s** (`P95 = 8.0 s`, `2.00 s` on misalignment & sudden failure) |
+| **Live Browser Demo** | Zero-install 3D digital twin + radix-2 FFT running directly on [GitHub Pages](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/) |
+| **Zero-Friction CLI** | Single stdlib `plantpulse.py` launcher (Docker Compose or zero-Docker local dev) |
+
+## Industrial Use Cases
+
+- **Iron, Steel & Mineral Mining Conveyors:** Early detection of bearing spalling (`120–256 Hz` high-frequency energy), shaft misalignment (`2×` RPM harmonics), and thermal overload before unscheduled belt stoppages.
+- **Discrete Manufacturing & Packaging Lines:** Multi-regime baseline normalization (`~1,180`, `~1,480`, and `~1,750` RPM) lets one unsupervised model monitor heterogeneous drive trains.
+- **Academic IIoT & Industry 4.0 Labs:** Ready-to-present mini-project complete with reproducible benchmarks, deterministic CSV export for MATLAB/Excel/Jupyter plotting, and viva documentation.
+
+---
+
+## Documentation & Academic Suite
 
 | Document | Contents |
 |---|---|
@@ -19,6 +52,7 @@
 | [Architecture & Design](docs/ARCHITECTURE_AND_DESIGN.md) | End-to-end Mermaid data-flow/sequence diagrams, 12-motor topology, 14-feature table, and SQLite ER schema |
 | [Lab Demo & Viva Guide](docs/VIVA_AND_DEMO_GUIDE.md) | Step-by-step demonstration protocol, fault-injection experiment matrix, CSV export, and viva Q&A |
 | [API & Interview Guide](docs/interview-and-api-guide.md) | MQTT payload contract, REST/WebSocket endpoints, and engineering trade-off notes |
+| [Roadmap](docs/ROADMAP.md) | Upcoming OPC-UA/Modbus adapters, RUL forecasting, and open contributor ideas |
 | [Citation Metadata](CITATION.cff) | Standard `CITATION.cff` bibliographic entry for academic referencing |
 
 ---
@@ -103,9 +137,12 @@ python plantpulse.py dev --open  # runs backend, 12-motor simulator & Vite UI in
 ### Motor Detail — Live 512 Hz Waveform, 2× RPM FFT Spike & Thermal Trend
 ![Motor Detail FFT & Telemetry](docs/screenshots/motor-detail-fft.png)
 
-### Live Demo GIF Placeholder
-> **[GIF Placeholder — `docs/screenshots/demo-fault-injection.gif`]**
-> Record a 15-second walkthrough showing: selecting `line-1/motor-2` → injecting `Shaft Misalignment` → observing the tile pulse red and raise a Critical alert after 4 consecutive windows → opening Motor Detail to inspect the `2x` FFT harmonic peak → acknowledging and clicking `Reset All`.
+### Try the Live 3D Demo in 60 Seconds
+Open the **[Live Interactive Demo](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/)** (runs a built-in browser physics + radix-2 FFT engine with no backend required):
+1. Orbit and zoom the **3D Factory Floor Digital Twin** across all 3 conveyor lines (`12/12` motors Nominal).
+2. Select **`line-1/motor-2`** and inject **`Shaft Misalignment`** in the Fault Injection Panel.
+3. Watch the motor tile pulse red, raise a **Critical** alert after 4 consecutive windows (`2.0 s`), and spike at the **`2×` RPM harmonic** inside Motor Detail.
+4. Acknowledge the alert, export alert history to CSV, and click **`Reset All`** to restore nominal operation.
 
 ---
 
@@ -169,6 +206,8 @@ Evaluated with `python -m backend.scripts.evaluate_detector --trials 100` (resul
 ├── LICENSE             # MIT License
 ├── CITATION.cff        # Academic citation metadata
 ├── CONTRIBUTING.md     # Student/contributor workflow and verification checklist
+├── CODE_OF_CONDUCT.md  # Contributor Covenant community guidelines
+├── SECURITY.md         # Security policy and production hardening notes
 ├── CHANGES.md          # Changelog of fixes and improvements
 └── README.md           # Project overview & onboarding guide
 ```
@@ -181,3 +220,11 @@ python plantpulse.py evaluate    # runs 100 randomized fault trials -> docs/eval
 ```
 
 Direct component commands also remain supported (`python -m pytest`, `python -m backend.scripts.evaluate_detector --trials 100`, `cd frontend && npm run build`).
+
+---
+
+## Community, Contributing & Support
+
+- **Explore & Contribute:** Check [docs/ROADMAP.md](docs/ROADMAP.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for open feature ideas (OPC-UA/Modbus adapters, ESP32 sensor nodes, RUL forecasting, Jupyter notebooks).
+- **Found a bug or have an experiment idea?** Open an [Issue](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/issues/new/choose).
+- **Like this project?** Give the repository a **Star** so other IIoT, Industry 4.0, and predictive maintenance builders can discover it!
