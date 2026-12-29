@@ -10,13 +10,7 @@
 
 [![CI Verification](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/deploy-pages.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform?style=flat&color=06B6D4)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform?style=flat)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform?style=flat)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/issues)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![React + Three.js](https://img.shields.io/badge/Frontend-React%20%2B%20Three.js-06B6D4.svg)](frontend/package.json)
-[![Docker Compose](https://img.shields.io/badge/Docker-5--Service%20Stack-2496ED.svg)](docker-compose.yml)
 
 [Live 3D Demo](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/) · [Get & Run](#-get--run) · [Architecture](#-architecture) · [Benchmarks](#-evaluation-results-100-random-faults) · [Academic Report](docs/PROJECT_REPORT.md) · [Roadmap](docs/ROADMAP.md)
 

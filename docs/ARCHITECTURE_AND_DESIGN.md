@@ -6,47 +6,13 @@ This document details the runtime data flow, plant topology, machine learning fe
 
 ## 1. End-to-End Architecture Flow
 
-```mermaid
-flowchart LR
-    SIM["12-Motor Simulator<br/>(512 Hz, 256-sample burst / 500 ms)"] -->|"MQTT QoS 0: factory/{line}/{motor}/telemetry"| MQTT["Eclipse Mosquitto (:1883)"]
-    SIM -->|"Zero-Docker HTTP Bridge: POST /api/telemetry/ingest"| API
-    MQTT -->|"paho-mqtt background thread"| API["FastAPI Ingestion & ML Backend (:8000)"]
-    API -->|"Worker thread: Hann rFFT + IsolationForest + N=4 Engine"| INFLUX["InfluxDB 2.x (:8086)<br/>(Scalar time-series)"]
-    API -->|"ACID alerts & local TS fallback"| SQLITE["SQLite (WAL mode)"]
-    API -->|"Live JSON frames: WS /ws/telemetry"| UI["React + Three.js 3D Dashboard (:5173)"]
-    UI -->|"Fault inject / clear proxy"| SIM_API["Simulator Control API (:8100)"]
-    API -->|"HTTP proxy /api/simulator/faults/*"| SIM_API
-```
+![End-to-End Architecture Flow](diagrams/architecture-flow.svg)
 
 ---
 
 ## 2. Fault Detection & Alerting Sequence
 
-```mermaid
-sequenceDiagram
-    participant Op as Operator / Student
-    participant UI as React 3D Dashboard
-    participant Sim as 12-Node Simulator
-    participant BE as FastAPI + ML Backend
-    participant DB as SQLite + InfluxDB
-
-    Op->>UI: Inject fault (e.g. line-1/motor-2, misalignment)
-    UI->>BE: POST /api/simulator/faults/inject
-    BE->>Sim: POST /faults/inject (no label in MQTT payload)
-    loop Every 500 ms
-        Sim->>BE: TelemetryIn (rpm, temp, current, 256-sample waveform)
-        BE->>BE: SlidingWindowFeatureExtractor (6 frames = 3.0 s)
-        BE->>BE: IsolationForest -> health_score (0..100)
-        BE->>DB: Write scalar point (InfluxDB / SQLite fallback)
-        alt 4 consecutive windows < 70.0 (2.0 s)
-            BE->>DB: INSERT INTO alerts (WARNING or CRITICAL)
-        end
-        BE-->>UI: Push Telemetry + Alert over /ws/telemetry
-    end
-    Op->>UI: Acknowledge alert & click Clear All
-    UI->>BE: POST /api/alerts/{id}/acknowledge
-    BE->>DB: UPDATE alerts SET acknowledged = 1
-```
+![Fault Detection & Alerting Sequence](diagrams/fault-detection-sequence.svg)
 
 ---
 
@@ -85,35 +51,7 @@ Three conveyor lines × four motors = **12 independent virtual nodes**, each off
 
 ## 5. Relational Database Schema (`backend/sqlite_store.py`)
 
-```mermaid
-erDiagram
-    alerts {
-        INTEGER id PK
-        TEXT node_id
-        TEXT line_id
-        TEXT motor_id
-        TEXT severity
-        REAL health_score
-        TEXT message
-        TEXT created_at
-        INTEGER acknowledged
-        TEXT acknowledged_at
-    }
-
-    telemetry_history {
-        INTEGER id PK
-        TEXT timestamp
-        TEXT line_id
-        TEXT motor_id
-        TEXT node_id
-        REAL rpm
-        REAL temperature_c
-        REAL current_a
-        REAL vibration_rms
-        REAL vibration_peak
-        REAL health_score
-    }
-```
+![SQLite Relational Schema](diagrams/database-er-schema.svg)
 
 - **WAL Mode:** SQLite runs with `PRAGMA journal_mode=WAL` and `PRAGMA synchronous=NORMAL` for concurrent read/write responsiveness.
 - **InfluxDB 2.x Parity:** When InfluxDB is enabled (`INFLUXDB_ENABLED=true`), scalar metrics are indexed by low-cardinality tags (`line_id`, `motor_id`, `node_id`), keeping 256-sample waveforms out of TSDB storage to prevent write amplification.
