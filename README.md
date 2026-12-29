@@ -5,14 +5,14 @@
 **Real-Time 3D Digital Twin, 512 Hz FFT Vibration Analytics & Unsupervised Isolation Forest Anomaly Detection for Industrial Conveyor Motors**
 
 [![Live 3D Demo](https://img.shields.io/badge/▶_Try_Live_3D_Demo-GitHub_Pages-06B6D4?style=for-the-badge)](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/)
-[![Quick Start](https://img.shields.io/badge/Quick_Start-Get_%26_Run-0A4A8F?style=for-the-badge)](#-get--run)
+[![Quick Start](https://img.shields.io/badge/Quick_Start-Get_%26_Run-0A4A8F?style=for-the-badge)](#get--run)
 [![Project Report](https://img.shields.io/badge/Academic-Project_Report-1E293B?style=for-the-badge)](docs/PROJECT_REPORT.md)
 
 [![CI Verification](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Venkatamanohar369/IIOT-Predictive-Maintenance-Platform/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Live 3D Demo](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/) · [Get & Run](#-get--run) · [Architecture](#-architecture) · [Benchmarks](#-evaluation-results-100-random-faults) · [Academic Report](docs/PROJECT_REPORT.md) · [Roadmap](docs/ROADMAP.md)
+[Live 3D Demo](https://venkatamanohar369.github.io/IIOT-Predictive-Maintenance-Platform/) · [Get & Run](#get--run) · [Architecture](#architecture) · [Benchmarks](#evaluation-results-100-random-faults) · [Academic Report](docs/PROJECT_REPORT.md) · [Roadmap](docs/ROADMAP.md)
 
 </div>
 
