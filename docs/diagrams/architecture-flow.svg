@@ -1,108 +1,187 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" role="img" aria-label="PlantPulse IIoT — End-to-End Telemetry &amp; ML Runtime Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="PlantPulse IIoT — Predictive Maintenance Digital Twin">
+<defs>
+<linearGradient id="hdr-grad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0%" stop-color="#0F172A"/>
+  <stop offset="58%" stop-color="#1E3A8A"/>
+  <stop offset="100%" stop-color="#0D9488"/>
+</linearGradient>
+<linearGradient id="canvas-bg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#F8FAFC"/>
+  <stop offset="100%" stop-color="#F1F5F9"/>
+</linearGradient>
+<filter id="shadow" x="-12%" y="-12%" width="124%" height="132%">
+  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.09"/>
+</filter>
+<filter id="shadow-sm" x="-10%" y="-10%" width="120%" height="130%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.08"/>
+</filter>
+<filter id="glow-hdr" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="24"/>
+</filter>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+  <circle cx="2" cy="2" r="1" fill="#CBD5E1" opacity="0.6"/>
+</pattern>
+<clipPath id="card-clip">
+  <rect x="0" y="0" width="1080" height="500" rx="16"/>
+</clipPath>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+<linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+<linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient>
+<linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+<linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#0E7490"/></linearGradient>
+<linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+<linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+<linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+<linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+<linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DC2626"/><stop offset="100%" stop-color="#B91C1C"/></linearGradient>
+<linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E11D48"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+<linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+<linearGradient id="g-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+<linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB2777"/><stop offset="100%" stop-color="#BE185D"/></linearGradient>
 
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155" />
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
-    </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
-    </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626" />
-    </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
-    </marker>
-    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B" />
-    </marker>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect x="0.75" y="0.75" width="978.5" height="438.5" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="1" y="1" width="978" height="438" rx="12" fill="url(#grid)" opacity="0.65" />
-  <rect x="24" y="20" width="5" height="36" rx="2.5" fill="#2563EB" />
-  <text x="38" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">PlantPulse IIoT — End-to-End Telemetry &amp; ML Runtime Architecture</text>
-  <text x="38" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Dual-path ingestion (MQTT QoS 0 / HTTP bridge) feeding 512 Hz FFT + IsolationForest + N=4 alert state machine</text>
-  <line x1="24" y1="68" x2="956" y2="68" stroke="#E2E8F0" stroke-width="1" />
-  <rect x="36" y="130" width="210" height="86" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <rect x="36" y="136" width="4" height="74" rx="2" fill="#2563EB" />
-  <rect x="200" y="137" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
-  <text x="219.0" y="148.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#1E3A8A">EDGE</text>
-  <text x="143.0" y="162.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">12-Motor Simulator</text>
-  <text x="143.0" y="177.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">3 Lines x 4 Motors</text>
-  <text x="143.0" y="192.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">512 Hz, 256-sample burst / 500ms</text>
-  <rect x="36" y="290" width="210" height="68" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
-  <rect x="36" y="296" width="4" height="56" rx="2" fill="#D97706" />
-  <text x="143.0" y="313.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">Simulator Control API</text>
-  <text x="143.0" y="328.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Port :8100</text>
-  <text x="143.0" y="343.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Fault Inject / Clear</text>
-  <rect x="300" y="102" width="200" height="72" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
-  <rect x="300" y="108" width="4" height="60" rx="2" fill="#7C3AED" />
-  <rect x="447.5" y="109" width="44.5" height="16" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1" />
-  <text x="469.75" y="120.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#4C1D95">QoS 0</text>
-  <text x="402.0" y="127.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4C1D95">Eclipse Mosquitto</text>
-  <text x="402.0" y="142.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">MQTT Broker (:1883)</text>
-  <text x="402.0" y="157.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">factory/{line}/{motor}/telemetry</text>
-  <rect x="320" y="224" width="240" height="114" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
-  <rect x="320" y="230" width="4" height="102" rx="2" fill="#0D9488" />
-  <rect x="514" y="231" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1" />
-  <text x="533.0" y="242.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#115E59">CORE</text>
-  <text x="442.0" y="262.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">FastAPI + ML Backend</text>
-  <text x="442.0" y="277.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Port :8000 (REST + WS)</text>
-  <text x="442.0" y="292.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">paho-mqtt Background Thread</text>
-  <text x="442.0" y="307.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Hann rFFT + IsolationForest + N=4</text>
-  <rect x="648" y="98" width="296" height="68" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-  <rect x="648" y="104" width="4" height="56" rx="2" fill="#2563EB" />
-  <rect x="898" y="105" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1" />
-  <text x="917.0" y="116.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#1E3A8A">TSDB</text>
-  <text x="798.0" y="121.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">InfluxDB 2.x (:8086)</text>
-  <text x="798.0" y="136.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Low-cardinality scalar time-series</text>
-  <text x="798.0" y="151.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Tags: line_id, motor_id, node_id</text>
-  <rect x="648" y="184" width="296" height="68" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5" />
-  <rect x="648" y="190" width="4" height="56" rx="2" fill="#475569" />
-  <rect x="898" y="191" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1" />
-  <text x="917.0" y="202.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#0F172A">ACID</text>
-  <text x="798.0" y="207.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">SQLite (WAL Mode)</text>
-  <text x="798.0" y="222.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">ACID Alerts &amp; Acknowledgements</text>
-  <text x="798.0" y="237.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">+ Zero-Docker TS Fallback</text>
-  <rect x="648" y="286" width="296" height="94" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5" />
-  <rect x="648" y="292" width="4" height="82" rx="2" fill="#16A34A" />
-  <rect x="898" y="293" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1" />
-  <text x="917.0" y="304.5" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9" font-weight="700" fill="#166534">HMI</text>
-  <text x="798.0" y="322.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#166534">React + Three.js 3D UI</text>
-  <text x="798.0" y="337.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Vite / Nginx (:5173)</text>
-  <text x="798.0" y="352.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Live 3D Plant Twin + FFT Plots</text>
-  <path d="M 141.0 130.0 L 141.0 116.0 L 300.0 116.0" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)" />
-  <rect x="177.0" y="96.0" width="86.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="220.0" y="107.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#7C3AED">MQTT Publish</text>
-  <path d="M 400.0 174.0 L 400.0 224.0" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)" />
-  <rect x="406.0" y="191.0" width="68.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="440.0" y="202.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#7C3AED">Subscribe</text>
-  <path d="M 246.0 190.0 L 282.0 190.0 L 282.0 260.0 L 320.0 260.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
-  <rect x="170.0" y="218.0" width="170.0" height="28.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="255.0" y="229.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">Zero-Docker HTTP</text>
-  <text x="255.0" y="241.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">POST /api/telemetry/ingest</text>
-  <path d="M 560.0 250.0 L 602.0 250.0 L 602.0 132.0 L 648.0 132.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)" />
-  <rect x="548.0" y="144.0" width="92.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="594.0" y="155.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#2563EB">Scalar Points</text>
-  <path d="M 560.0 274.0 L 618.0 274.0 L 618.0 218.0 L 648.0 218.0" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-muted)" />
-  <rect x="544.0" y="228.0" width="116.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="602.0" y="239.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#475569">Alerts + Fallback</text>
-  <path d="M 560.0 304.0 L 648.0 304.0" fill="none" stroke="#16A34A" stroke-width="1.6" marker-end="url(#arrow)" />
-  <rect x="549.0" y="282.0" width="110.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="604.0" y="293.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#16A34A">WS /ws/telemetry</text>
-  <path d="M 648.0 354.0 L 440.0 354.0 L 440.0 338.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
-  <rect x="453.0" y="360.0" width="182.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="544.0" y="371.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#D97706">POST /api/simulator/faults/*</text>
-  <path d="M 320.0 324.0 L 246.0 324.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
-  <rect x="246.0" y="302.0" width="74.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="283.0" y="313.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#D97706">HTTP Proxy</text>
-  <path d="M 141.0 290.0 L 141.0 216.0" fill="none" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrow-amber)" />
-  <rect x="141.0" y="245.0" width="86.0" height="16.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
-  <text x="184.0" y="256.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#D97706">Inject State</text>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#334155"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#2563EB"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0D9488"/></marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#DC2626"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#D97706"/></marker>
+<marker id="arr-violet" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#7C3AED"/></marker>
+<marker id="arr-emerald" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#059669"/></marker>
+<marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#4F46E5"/></marker>
+<marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#E11D48"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#EA580C"/></marker>
+<marker id="arr-cyan" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0891B2"/></marker>
+<marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#64748B"/></marker>
+<marker id="arr-sky" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 L 2.2 5 z" fill="#0284C7"/></marker>
+
+
+</defs>
+<rect x="1" y="1" width="1078" height="498" rx="16" fill="url(#canvas-bg)" stroke="#CBD5E1" stroke-width="1.6"/>
+<rect x="1" y="88" width="1078" height="411" fill="url(#dots)" opacity="0.85"/>
+<g clip-path="url(#card-clip)">
+  <rect x="0" y="0" width="1080" height="88" fill="url(#hdr-grad)"/>
+  <circle cx="1010" cy="12" r="78" fill="#FFFFFF" fill-opacity="0.07"/>
+  <circle cx="1062" cy="76" r="54" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="930" cy="84" r="32" fill="#FFFFFF" fill-opacity="0.05"/>
+  <rect x="28" y="16" width="206.39999999999998" height="19" rx="9.5" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="131.2" y="29" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.9">IIoT SYSTEM ARCHITECTURE</text>
+  <rect x="981.6" y="22" width="70.4" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1"/><text x="1016.8" y="38" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700" fill="#F8FAFC" letter-spacing="0.5">FIG 1.0</text>
+  <text x="28" y="55" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">PlantPulse IIoT — Predictive Maintenance Digital Twin</text>
+  <text x="28" y="75" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#E2E8F0">Dual ingestion (MQTT QoS 0 / HTTP bridge) feeding 512 Hz Hann rFFT + IsolationForest + N=4 alert state machine</text>
+  <rect x="0" y="85" width="1080" height="3" fill="#FFFFFF" fill-opacity="0.22"/>
+</g>
+<rect x="24" y="114" width="232" height="294" rx="12" fill="#EFF6FF" fill-opacity="0.36" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="38" y="104" width="162.0" height="20" rx="10" fill="url(#g-blue)" filter="url(#shadow-sm)"/>
+<text x="119.0" y="117.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">EDGE PLANT SIMULATOR</text>
+<rect x="40" y="144" width="200" height="96" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 40.5 153 Q 40.5 144.5 49 144.5 L 231 144.5 Q 239.5 144.5 239.5 153 L 239.5 171 L 40.5 171 Z" fill="url(#g-blue)"/>
+<g transform="translate(49.0,149.5) scale(1.000)"><circle cx="8" cy="8" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="8" cy="8" r="1.1" fill="#FFFFFF"/><path d="M8 1.8v2.1M8 12.1v2.1M1.8 8h2.1M12.1 8h2.1M3.6 3.6l1.5 1.5M10.9 10.9l1.5 1.5M12.4 3.6l-1.5 1.5M5.1 10.9l-1.5 1.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+<rect x="195.8" y="149.5" width="37.2" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="214.4" y="160.7" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">EDGE</text>
+<text x="70" y="161.6" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">12-Motor Simulator</text>
+<rect x="41" y="171" width="198" height="68" rx="9" fill="#EFF6FF" fill-opacity="0.42"/>
+<text x="140.0" y="193.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#1E3A8A">3 Lines × 4 Induction Motors</text>
+<text x="140.0" y="209.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">512 Hz · 256-sample bursts</text>
+<text x="140.0" y="225.0" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Every 500 ms per node</text>
+<rect x="40" y="298" width="200" height="84" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 40.5 307 Q 40.5 298.5 49 298.5 L 231 298.5 Q 239.5 298.5 239.5 307 L 239.5 324 L 40.5 324 Z" fill="url(#g-amber)"/>
+<g transform="translate(49.0,303.0) scale(1.000)"><polygon points="9.2,1.5 3.5,9 7.8,9 6.8,14.5 12.5,7 8.2,7" fill="#FFFFFF"/></g>
+<text x="70" y="315.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">Control API (:8100)</text>
+<rect x="41" y="324" width="198" height="57" rx="9" fill="#FFFBEB" fill-opacity="0.42"/>
+<text x="140.0" y="348.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#92400E">POST /faults/inject</text>
+<text x="140.0" y="364.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Fault Inject / Clear</text>
+<rect x="328" y="124" width="236" height="86" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 328.5 133 Q 328.5 124.5 337 124.5 L 555 124.5 Q 563.5 124.5 563.5 133 L 563.5 150 L 328.5 150 Z" fill="url(#g-violet)"/>
+<g transform="translate(337.0,129.0) scale(1.000)"><path d="M1.5 8c1.3-3.5 2.7-3.5 4 0s2.7 3.5 4 0 2.7-3.5 4 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/></g>
+<rect x="513.5" y="129.0" width="43.5" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="535.25" y="140.2" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">QoS 0</text>
+<text x="358" y="141.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">Eclipse Mosquitto (:1883)</text>
+<rect x="329" y="150" width="234" height="59" rx="9" fill="#F5F3FF" fill-opacity="0.42"/>
+<text x="446.0" y="175.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#4C1D95">factory/{line}/{motor}/telemetry</text>
+<text x="446.0" y="191.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">High-throughput MQTT Broker</text>
+<rect x="328" y="250" width="236" height="126" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 328.5 259 Q 328.5 250.5 337 250.5 L 555 250.5 Q 563.5 250.5 563.5 259 L 563.5 278 L 328.5 278 Z" fill="url(#g-teal)"/>
+<g transform="translate(337.0,256.0) scale(1.000)"><rect x="4" y="4" width="8" height="8" rx="1.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/><path d="M6 1.5V4M10 1.5V4M6 12V14.5M10 12V14.5M1.5 6H4M1.5 10H4M12 6H14.5M12 10H14.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/></g>
+<rect x="519.8" y="256.0" width="37.2" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="538.4" y="267.2" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">CORE</text>
+<text x="358" y="268.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">FastAPI + ML Core (:8000)</text>
+<rect x="329" y="278" width="234" height="97" rx="9" fill="#F0FDFA" fill-opacity="0.42"/>
+<text x="446.0" y="306.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#115E59">paho-mqtt Background Thread</text>
+<text x="446.0" y="322.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">REST API + WS /ws/telemetry</text>
+<text x="446.0" y="338.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Hann rFFT + IsolationForest</text>
+<text x="446.0" y="354.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">N=4 Anti-Flap State Machine</text>
+<rect x="656" y="114" width="398" height="294" rx="12" fill="#ECFDF5" fill-opacity="0.32" stroke="#059669" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="670" y="104" width="168.9" height="20" rx="10" fill="url(#g-emerald)" filter="url(#shadow-sm)"/>
+<text x="754.45" y="117.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">PERSISTENCE &amp; 3D TWIN</text>
+<rect x="676" y="140" width="180" height="86" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 676.5 149 Q 676.5 140.5 685 140.5 L 847 140.5 Q 855.5 140.5 855.5 149 L 855.5 166 L 676.5 166 Z" fill="url(#g-sky)"/>
+<g transform="translate(685.0,145.0) scale(1.000)"><ellipse cx="8" cy="4" rx="5.2" ry="2.1" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><path d="M2.8 4v8c0 1.2 2.3 2.1 5.2 2.1s5.2-.9 5.2-2.1V4M2.8 8c0 1.2 2.3 2.1 5.2 2.1s5.2-.9 5.2-2.1" fill="none" stroke="#FFFFFF" stroke-width="1.4"/></g>
+<rect x="811.8" y="145.0" width="37.2" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="830.4" y="156.2" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">TSDB</text>
+<text x="706" y="157.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">InfluxDB 2.x (:8086)</text>
+<rect x="677" y="166" width="178" height="59" rx="9" fill="#F0F9FF" fill-opacity="0.42"/>
+<text x="766.0" y="191.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0C4A6E">Scalar Time-Series</text>
+<text x="766.0" y="207.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Tags: line, motor, node</text>
+<rect x="866" y="140" width="170" height="86" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 866.5 149 Q 866.5 140.5 875 140.5 L 1027 140.5 Q 1035.5 140.5 1035.5 149 L 1035.5 166 L 866.5 166 Z" fill="url(#g-slate)"/>
+<g transform="translate(875.0,145.0) scale(1.000)"><rect x="3.5" y="7" width="9" height="6.5" rx="1.3" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#FFFFFF" stroke-width="1.4"/></g>
+<rect x="991.8" y="145.0" width="37.2" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="1010.4" y="156.2" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">ACID</text>
+<text x="896" y="157.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="700" fill="#FFFFFF">SQLite (WAL)</text>
+<rect x="867" y="166" width="168" height="59" rx="9" fill="#F8FAFC" fill-opacity="0.42"/>
+<text x="951.0" y="191.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0F172A">ACID Alerts &amp; Acks</text>
+<text x="951.0" y="207.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">+ Zero-Docker Fallback</text>
+<rect x="676" y="266" width="360" height="118" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<path d="M 676.5 275 Q 676.5 266.5 685 266.5 L 1027 266.5 Q 1035.5 266.5 1035.5 275 L 1035.5 294 L 676.5 294 Z" fill="url(#g-emerald)"/>
+<g transform="translate(685.0,272.0) scale(1.000)"><rect x="2" y="2.8" width="12" height="8.4" rx="1.2" fill="none" stroke="#FFFFFF" stroke-width="1.4"/><path d="M5.5 13.5h5M8 11.2v2.3" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/></g>
+<rect x="993" y="272.0" width="36" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+<text x="1011.0" y="283.2" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#FFFFFF">HMI</text>
+<text x="706" y="284.1" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">React + Three.js 3D HMI (:5173)</text>
+<rect x="677" y="294" width="358" height="89" rx="9" fill="#ECFDF5" fill-opacity="0.42"/>
+<text x="856.0" y="326.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#065F46">Vite / Nginx Interactive Plant Floor</text>
+<text x="856.0" y="342.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Live Color-Coded 3D Motor Twin</text>
+<text x="856.0" y="358.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#334155">Real-Time FFT Spectrum &amp; Alert Drawer</text>
+<path d="M 240 168 L 328 168" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-violet)"/>
+<rect x="256.8" y="144.0" width="54.3" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="284.0" y="154.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#5B21B6">MQTT Pub</text>
+<path d="M 446 210 L 446 250" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-violet)"/>
+<rect x="456.3" y="222.0" width="59.4" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="486.0" y="232.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#5B21B6">Subscribe</text>
+<path d="M 240 218 L 284 218 L 284 282 L 328 282" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-blue)"/>
+<rect x="249.6" y="242.1" width="68.7" height="15.9" rx="8.0" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="284.0" y="252.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="700" fill="#1D4ED8">HTTP Bridge</text>
+<path d="M 140 298 L 140 240" fill="none" stroke="#D97706" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-amber)"/>
+<rect x="120.4" y="262.0" width="39.2" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#D97706" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="140.0" y="272.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#B45309">State</text>
+<path d="M 328 342 L 240 342" fill="none" stroke="#D97706" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-amber)"/>
+<rect x="249.3" y="352.0" width="69.4" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#D97706" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="284.0" y="362.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#B45309">Fault Proxy</text>
+<path d="M 564 274 L 616 274 L 616 180 L 676 180" fill="none" stroke="#0284C7" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-sky)"/>
+<rect x="591.4" y="146.0" width="49.3" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="616.0" y="156.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#0369A1">Scalars</text>
+<path d="M 766 140 L 766 127 L 951 127 L 951 140" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+<rect x="827.1" y="119.2" width="109.8" height="15.6" rx="7.8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="882.0" y="129.7" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#334155">Zero-Docker Fallback</text>
+<path d="M 564 314 L 676 314" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arr-emerald)"/>
+<rect x="586.3" y="290.0" width="59.4" height="16.0" rx="8.0" fill="#FFFFFF" stroke="#059669" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="616.0" y="300.8" text-anchor="middle" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="8.0" font-weight="700" fill="#047857">WS Stream</text>
+<path d="M 856 384 L 856 422 L 446 422 L 446 376" fill="none" stroke="#D97706" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="6 4" marker-end="url(#arr-amber)"/>
+<rect x="521.3" y="413.8" width="257.4" height="16.4" rx="8.2" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<text x="650.0" y="424.9" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="8.4" font-weight="700" fill="#92400E">POST /api/simulator/faults/*  (Inject / Clear)</text>
+<rect x="22" y="456" width="1036" height="34" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#shadow-sm)"/>
+<line x1="38" y1="473.0" x2="60" y2="473.0" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="60" cy="473.0" r="2.8" fill="#7C3AED"/>
+<text x="67" y="476.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">MQTT QoS 0</text>
+<line x1="149.5" y1="473.0" x2="171.5" y2="473.0" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="171.5" cy="473.0" r="2.8" fill="#2563EB"/>
+<text x="178.5" y="476.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">HTTP Fallback</text>
+<line x1="279.15" y1="473.0" x2="301.15" y2="473.0" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="301.15" cy="473.0" r="2.8" fill="#0284C7"/>
+<text x="308.15" y="476.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">TSDB Write</text>
+<line x1="390.65" y1="473.0" x2="412.65" y2="473.0" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="412.65" cy="473.0" r="2.8" fill="#059669"/>
+<text x="419.65" y="476.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">WebSocket Live</text>
+<line x1="526.3499999999999" y1="473.0" x2="548.3499999999999" y2="473.0" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="548.3499999999999" cy="473.0" r="2.8" fill="#D97706"/>
+<text x="555.3499999999999" y="476.5" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Fault Injection</text>
+<text x="1044" y="476.5" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="9.2" font-weight="600" fill="#64748B">FastAPI · React Three.js · Mosquitto</text>
 </svg>
